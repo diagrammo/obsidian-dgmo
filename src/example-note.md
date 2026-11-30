@@ -64,21 +64,31 @@ const plunder = ships.reduce((sum, s) => sum + s.gold, 0);
 
 ```dgmo
 arc Pirate Alliances
+layout chord
 
 [Caribbean] red
-  Blackbeard -> Bonnet    8
-  Blackbeard -> Vane      5
-  Blackbeard -> Hornigold 4
-  Hornigold  -> Bonnet    2
-
-[Women Pirates] green
-  Bonny   -> Rackham 9
-  Bonny   -> Read    7
-  Rackham -> Vane    3
+  Blackbeard -> Bonnet    60
+  Blackbeard -> Vane      20
+  Hornigold  -> Bonnet    3
 
 [West Africa] blue
-  Roberts -> Davis    6
-  Davis   -> Roberts 10
+  Roberts -> Davis  80
+  Davis   -> Anstis 10
+  Roberts -> Anstis 2
+
+[Madagascar] green
+  Kidd    -> Avery  45
+  Avery   -> Tew    8
+  Tew     -> Kidd   2
+
+[Barbary Coast] purple
+  Reis   -> Barbarossa 50
+  Reis   -> Dragut     5
+  Barbarossa -> Dragut 12
+
+Blackbeard -> Roberts  4
+Avery -> Blackbeard    25
+Roberts -> Reis        7
 ```
 
 ### Area Chart (line + fill)
@@ -129,22 +139,35 @@ Coral Run        300 260 380 200
 ### Arc — Chord Layout
 
 ```dgmo
-arc Pirate Alliance Network
+arc Who Sailed With Whom
 layout chord
+order group
 
-Blackbeard -> Bonnet    150
-Blackbeard -> Vane       80
-Blackbeard -> Hornigold 120
-Bonnet     -> Rackham    40
-Vane       -> Rackham    60
-Rackham    -> Bonny     200
-Bonny      -> Read      180
-Roberts    -> Davis      90
-Roberts    -> Anstis     70
-Hornigold  -> Bonnet     50
-Vane       -> Bonny      30
-Roberts    -> Rackham    20
-Rackham    -> Roberts   100
+// Grouped by how each captain's story ended. Weight = voyages sailed together.
+[Pardoned] green
+  Hornigold -> Jennings 6
+  Hornigold -> Burgess  4
+  Jennings  -> Burgess  3
+
+[Killed at Sea] orange
+  Blackbeard -> Hornigold 12
+  Roberts    -> Davis      9
+  Roberts    -> Anstis     6
+  Davis      -> Anstis     3
+
+[Hanged] red
+  Bonnet      -> Blackbeard  10
+  Vane        -> Hornigold    4
+  Vane        -> Jennings     5
+  Vane        -> Calico Jack 11
+
+[Spared by the Court] purple
+  Bonny -> Calico Jack 14
+  Bonny -> Read         9
+  Read  -> Calico Jack  7
+
+Blackbeard -> Vane     5
+Roberts    -> Bonnet   2
 ```
 
 ### Doughnut Chart (pie + hole)
@@ -164,15 +187,16 @@ Navigation Charts  30
 ### Function Plot
 
 ```dgmo
-function Ship Roll After a Full Broadside
+function Roll After a Broadside: Galleon vs Sloop
 
 x-axis Seconds after broadside 0..12
 y-axis Roll (degrees)
+fill
 
-// Recoil heels the ship 30° — the roll rings down as the sea damps it.
-Roll blue: 30*exp(-0.25*x)*sin(2*x)
-Decay envelope gray: 30*exp(-0.25*x)
-Mirror envelope gray: -30*exp(-0.25*x)
+// The heavy galleon rolls slow and deep; the sloop snaps back quick but rings longer.
+Galleon blue: 30*exp(-0.25*x)*sin(1.5*x)
+Sloop orange: 18*exp(-0.15*x)*sin(3*x)
+Calm sea green: 0
 ```
 
 ### Funnel Chart
@@ -206,184 +230,198 @@ West Africa     3 3 4 3 5 4
 
 ```dgmo
 calendar Cannon Volleys Fired in 2026
-// Daily log: one `date value` line per day; a missing day is zero.
 year 2026
-unit volley
+heat Volleys as v red blue
+  unit volley
+tag Ship as s
+  Black Gull red
+  Sea Wraith green
+  Iron Kraken blue
+active-tag Volleys
 
-01-02 1
-01-03 1
-01-05 3
-01-06 9
-01-08 9
-01-09 1
-01-13 9
-01-14 3
-01-15 2
-01-17 1
-01-21 3
-01-24 1
-02-01 2
-02-03 4
-02-09 9
-02-10 6
-02-11 14
-02-14 6
-02-19 1
-02-23 4
-03-02 14
-03-06 4
-03-07 3
-03-11 9
-03-21 2
-03-22 3
-03-23 2
-03-25 9
-03-29 1
-04-08 3
-04-10 1
-04-11 2
-04-15 3
-04-17 4
-04-21 14
-04-25 1
-05-01 6
-05-02 1
-05-04 1
-05-06 6
-05-08 3
-05-09 6
-05-14 3
-05-17 14
-05-18 1
-05-21 3
-05-24 6
-05-26 3
-05-27 14
-05-28 3
-05-29 1
-05-30 6
-06-01 1
-06-05 2
-06-06 6
-06-07 9
-06-08 1
-06-10 2
-06-11 14
-06-13 14
-06-15 2
-06-16 1
-06-17 2
-06-18 3
-06-20 4
-06-21 3
-06-23 9
-06-25 6
-06-29 2
-06-30 1
-07-05 2
-07-06 1
-07-07 6
-07-09 14
-07-11 1
-07-12 4
-07-13 1
-07-14 1
-07-17 3
-07-19 14
-07-20 3
-07-24 3
-07-26 1
-07-27 6
-07-28 3
-07-29 3
-08-02 6
-08-03 2
-08-05 1
-08-06 14
-08-07 3
-08-08 9
-08-10 9
-08-11 6
-08-12 6
-08-13 14
-08-14 1
-08-15 4
-08-16 1
-08-17 3
-08-19 4
-08-20 2
-08-21 2
-08-26 14
-08-28 1
-08-30 1
-08-31 1
-09-03 3
-09-04 1
-09-05 6
-09-07 4
-09-09 3
-09-12 2
-09-13 4
-09-15 3
-09-16 2
-09-17 1
-09-19 1
-09-21 3
-09-22 3
-09-24 9
-09-26 9
-09-28 3
-09-30 2
-10-03 2
-10-04 4
-10-06 9
-10-10 4
-10-11 2
-10-12 14
-10-13 6
-10-17 4
-10-18 2
-10-19 9
-10-20 4
-10-22 1
-10-23 1
-10-24 1
-10-28 2
-11-04 2
-11-05 9
-11-08 1
-11-14 1
-11-15 6
-11-19 1
-11-23 1
-11-28 14
-11-30 4
-12-01 3
-12-02 14
-12-10 2
-12-15 14
-12-16 4
-12-18 3
-12-24 3
-12-26 14
-12-27 14
-12-28 14
+01-02 v: 1, s: Sea Wraith
+01-03 v: 1, s: Iron Kraken
+01-05 v: 3, s: Iron Kraken
+01-06 v: 9, s: Black Gull
+01-08 v: 9, s: Sea Wraith
+01-09 v: 1, s: Black Gull
+01-13 v: 9, s: Black Gull
+01-14 v: 3, s: Sea Wraith
+01-15 v: 2, s: Sea Wraith
+01-17 v: 1, s: Sea Wraith
+01-21 v: 3, s: Sea Wraith
+01-24 v: 1, s: Black Gull
+02-01 v: 2, s: Iron Kraken
+02-03 v: 4, s: Iron Kraken
+02-09 v: 9, s: Iron Kraken
+02-10 v: 6, s: Black Gull
+02-11 v: 14, s: Black Gull
+02-14 v: 6, s: Iron Kraken
+02-19 v: 1, s: Sea Wraith
+02-23 v: 4, s: Iron Kraken
+03-02 v: 14, s: Sea Wraith
+03-06 v: 4, s: Sea Wraith
+03-07 v: 3, s: Sea Wraith
+03-11 v: 9, s: Iron Kraken
+03-21 v: 2, s: Iron Kraken
+03-22 v: 3, s: Sea Wraith
+03-23 v: 2, s: Sea Wraith
+03-25 v: 9, s: Black Gull
+03-29 v: 1, s: Iron Kraken
+04-08 v: 3, s: Iron Kraken
+04-10 v: 1, s: Sea Wraith
+04-11 v: 2, s: Black Gull
+04-15 v: 3, s: Iron Kraken
+04-17 v: 4, s: Sea Wraith
+04-21 v: 14, s: Black Gull
+04-25 v: 1, s: Black Gull
+05-01 v: 6, s: Black Gull
+05-02 v: 1, s: Iron Kraken
+05-04 v: 1, s: Black Gull
+05-06 v: 6, s: Black Gull
+05-08 v: 3, s: Sea Wraith
+05-09 v: 6, s: Iron Kraken
+05-14 v: 3, s: Black Gull
+05-17 v: 14, s: Black Gull
+05-18 v: 1, s: Black Gull
+05-21 v: 3, s: Black Gull
+05-24 v: 6, s: Sea Wraith
+05-26 v: 3, s: Iron Kraken
+05-27 v: 14, s: Iron Kraken
+05-28 v: 3, s: Sea Wraith
+05-29 v: 1, s: Black Gull
+05-30 v: 6, s: Black Gull
+06-01 v: 1, s: Iron Kraken
+06-05 v: 2, s: Sea Wraith
+06-06 v: 6, s: Black Gull
+06-07 v: 9, s: Sea Wraith
+06-08 v: 1, s: Black Gull
+06-10 v: 2, s: Iron Kraken
+06-11 v: 14, s: Black Gull
+06-13 v: 14, s: Sea Wraith
+06-15 v: 2, s: Iron Kraken
+06-16 v: 1, s: Iron Kraken
+06-17 v: 2, s: Sea Wraith
+06-18 v: 3, s: Black Gull
+06-20 v: 4, s: Iron Kraken
+06-21 v: 3, s: Iron Kraken
+06-23 v: 9, s: Black Gull
+06-25 v: 6, s: Sea Wraith
+06-29 v: 2, s: Sea Wraith
+06-30 v: 1, s: Sea Wraith
+07-05 v: 2, s: Black Gull
+07-06 v: 1, s: Black Gull
+07-07 v: 6, s: Black Gull
+07-09 v: 14, s: Black Gull
+07-11 v: 1, s: Black Gull
+07-12 v: 4, s: Sea Wraith
+07-13 v: 1, s: Iron Kraken
+07-14 v: 1, s: Black Gull
+07-17 v: 3, s: Black Gull
+07-19 v: 14, s: Black Gull
+07-20 v: 3, s: Iron Kraken
+07-24 v: 3, s: Black Gull
+07-26 v: 1, s: Iron Kraken
+07-27 v: 6, s: Iron Kraken
+07-28 v: 3, s: Black Gull
+07-29 v: 3, s: Sea Wraith
+08-02 v: 6, s: Iron Kraken
+08-03 v: 2, s: Iron Kraken
+08-05 v: 1, s: Iron Kraken
+08-06 v: 14, s: Sea Wraith
+08-07 v: 3, s: Black Gull
+08-08 v: 9, s: Sea Wraith
+08-10 v: 9, s: Iron Kraken
+08-11 v: 6, s: Black Gull
+08-12 v: 6, s: Sea Wraith
+08-13 v: 14, s: Sea Wraith
+08-14 v: 1, s: Sea Wraith
+08-15 v: 4, s: Iron Kraken
+08-16 v: 1, s: Black Gull
+08-17 v: 3, s: Black Gull
+08-19 v: 4, s: Iron Kraken
+08-20 v: 2, s: Sea Wraith
+08-21 v: 2, s: Iron Kraken
+08-26 v: 14, s: Black Gull
+08-28 v: 1, s: Black Gull
+08-30 v: 1, s: Sea Wraith
+08-31 v: 1, s: Iron Kraken
+09-03 v: 3, s: Iron Kraken
+09-04 v: 1, s: Sea Wraith
+09-05 v: 6, s: Sea Wraith
+09-07 v: 4, s: Black Gull
+09-09 v: 3, s: Black Gull
+09-12 v: 2, s: Black Gull
+09-13 v: 4, s: Black Gull
+09-15 v: 3, s: Black Gull
+09-16 v: 2, s: Black Gull
+09-17 v: 1, s: Black Gull
+09-19 v: 1, s: Sea Wraith
+09-21 v: 3, s: Sea Wraith
+09-22 v: 3, s: Iron Kraken
+09-24 v: 9, s: Black Gull
+09-26 v: 9, s: Sea Wraith
+09-28 v: 3, s: Iron Kraken
+09-30 v: 2, s: Iron Kraken
+10-03 v: 2, s: Black Gull
+10-04 v: 4, s: Black Gull
+10-06 v: 9, s: Black Gull
+10-10 v: 4, s: Iron Kraken
+10-11 v: 2, s: Sea Wraith
+10-12 v: 14, s: Iron Kraken
+10-13 v: 6, s: Sea Wraith
+10-17 v: 4, s: Black Gull
+10-18 v: 2, s: Iron Kraken
+10-19 v: 9, s: Sea Wraith
+10-20 v: 4, s: Black Gull
+10-22 v: 1, s: Sea Wraith
+10-23 v: 1, s: Iron Kraken
+10-24 v: 1, s: Black Gull
+10-28 v: 2, s: Iron Kraken
+11-04 v: 2, s: Black Gull
+11-05 v: 9, s: Iron Kraken
+11-08 v: 1, s: Sea Wraith
+11-14 v: 1, s: Iron Kraken
+11-15 v: 6, s: Iron Kraken
+11-19 v: 1, s: Sea Wraith
+11-23 v: 1, s: Iron Kraken
+11-28 v: 14, s: Sea Wraith
+11-30 v: 4, s: Sea Wraith
+12-01 v: 3, s: Sea Wraith
+12-02 v: 14, s: Sea Wraith
+12-10 v: 2, s: Iron Kraken
+12-15 v: 14, s: Black Gull
+12-16 v: 4, s: Black Gull
+12-18 v: 3, s: Black Gull
+12-24 v: 3, s: Sea Wraith
+12-26 v: 14, s: Sea Wraith
+12-27 v: 14, s: Iron Kraken
+12-28 v: 14, s: Black Gull
 ```
 
 ### Box Plot
 
 ```dgmo
-boxplot Days Between Ports by Ship
-y-axis Days
+boxplot Plunder per Raid by Ship (doubloons)
+y-axis Doubloons
+points
+mean
+fill-solid
 
-[Black Pearl]
-4 5 5 6 6 6 7 7 7 7 8 8 8 9 9 10 11 12 19
+[Black Pearl] teal
+120 135 140 150 155 160 170 180 195 210 400
 
-[Queen Anne's Revenge]
-6 7 8 8 9 9 9 10 10 11 11 12 13 14 15
+[Queen Anne's] red
+200 240 260 310 330 380 450 520
 
-[Fancy] red
-3 4 4 5 5 5 5 6 6 6 7 7 8 9
+[Fancy] green
+60 70 75 80 85 90 95 100 110
+
+[Adventure Galley] yellow
+90 100 115 125 130 140 150 170
+
+[Revenge] purple
+150 165 180 190 210 220 240 260 300
 ```
 
 ### Waterfall
@@ -406,16 +444,26 @@ Autumn Voyage total
 
 ```dgmo
 dot Captain Vane takes the largest share of every haul
-subtitle Median share of plunder by rank, doubloons
+subtitle Median share of plunder by rank, before and after the Tortuga mutiny, doubloons
+series Before gray, After red
+sort After
+gap
+connector direction
+x-axis 0..
 
-Captain 212
-Quartermaster 168
-Sailing Master 141
-Boatswain 118
-Gunner 104
-Carpenter 96
-Cook 71
-Powder Monkey 38
+Captain 212 296
+Quartermaster 168 181
+First Mate 151 117
+Sailing Master 139 163
+Navigator 122 74
+Boatswain 96 129
+Gunner 88 52
+Surgeon 79 138
+Carpenter 64 47
+Cook 46 91
+Cabin Boy 24 33
+Powder Monkey 18 58
+Lookout 31 12
 ```
 
 ### Line Chart
@@ -426,17 +474,18 @@ series
   Cutlass Crew blue
   Powder Monkeys green
   Rigging Rats orange
-x-axis Port of Call
-y-axis Doubloons (thousands)
+x-axis Port
+y-axis Doubloons (000s)
 
+marker y 8 Captain's Quota
 era Nassau -> Port Royal Shakedown Run teal
-era Port Royal -> Kingston Golden Haul orange
+era Port Royal -> Havana Golden Haul orange
 
-Nassau       4.2 1.1 0.6
-Tortuga      6.5 1.9 0.9
-Port Royal   9.1 3.4 1.7
-Isla Muerta  7.8 4.2 2.3
-Kingston    11.4 5.1 3.0
+Nassau      4.4 2.8 1.6
+Tortuga     6.5 3.2 2.0
+Port Royal  9.1 3.9 2.5
+Havana     10.3 5.0 3.4
+Kingston   12.6 5.9 3.9
 ```
 
 ### Pie Chart
@@ -455,13 +504,22 @@ Cooks & Surgeons  5
 ### Polar Area Chart
 
 ```dgmo
-polar-area Captain's Skills
+polar-area Ships Sighted by Month
 
-Navigation    90
-Swordsmanship 75
-Leadership    85
-Cunning       95
-Seamanship    80
+January blue 14
+February blue 11
+March green 18
+April green 26
+May green 33
+June orange 41
+July orange 47
+August orange 44
+September red 36
+October red 29
+November purple 20
+December blue 16
+no-value
+no-percent
 ```
 
 ### Radar Chart
@@ -473,44 +531,39 @@ series
   Queen Anne's Revenge green
   Flying Dutchman purple
 
-Firepower       85 70 95
-Speed           90 65 55
-Armor           60 80 90
-Maneuverability 88 62 50
-Crew Morale     75 85 70
-Cannon Range    70 78 92
+Firepower       95 40 100
+Speed           100 20 30
+Armor           15 90 95
+Maneuverability 90 25 10
+Crew Morale     30 95 15
+Cannon Range    25 100 90
 ```
 
 ### Sankey Diagram
 
 ```dgmo
-sankey Rum Supply Chain of the Caribbean
+sankey Where a Pirate Crew's Plunder Comes From and Goes
 
-// Source — color the plantation node green
-Sugar Plantations green
-  Tortuga Distillery orange 3000
-  Nassau Distillery orange 2500
-  Kingston Distillery orange 2000
+// Income
+Merchant Ships green -> Treasury 4000
+Naval Ransoms green -> Treasury 2500
+Port Raids green -> Treasury 3000
+Smuggled Rum green -> Treasury 1500
 
-// Distribution — indented targets under each distillery
-Tortuga Distillery
-  Pirate Taverns red 2000
-  Ship Provisions teal 1000
+// Spending
+Treasury
+  Ship Upkeep orange 2500
+  Provisions & Rum orange 2000
+  Bribes to Governors orange 1000
+  Crew Shares purple 5500
 
-Nassau Distillery
-  Pirate Taverns 1500
-  Black Market purple 1000
-
-Kingston Distillery
-  Royal Navy blue 1200
-  Pirate Taverns 800
-
-// Final destinations
-Pirate Taverns
-  Crew Morale 3500
-  Bar Fights 800 red
-
-Ship Provisions -> Long Voyages 1000
+// Distribution
+Crew Shares
+  Captain 1100
+  Quartermaster 800
+  Navigator 700
+  Bosun 600
+  Common Hands blue 2300
 ```
 
 ### Scatter Plot
@@ -520,19 +573,23 @@ scatter Pirate Fleets of the Caribbean
 x-axis Ruthlessness
 y-axis Plunder (chests)
 size-label Crew
+band 0..20 Scraps
 
 [English Pirates] red
-  Blackbeard  90 85 300
-  Calico Jack 55 32 110
-  Anne Bonny  70 28  90
+  Blackbeard  90 85 700
+  Calico Jack 55 32 30
+  Anne Bonny  70 28 10
+  Jack Rackham 40 18 5
 
 [French Buccaneers] blue
-  L'Olonnais      80 60 220
-  Pierre le Grand 45 25  70
+  L'Olonnais      80 60 420
+  Pierre le Grand 45 25 6
+  Michel de Grammont 60 45 150
 
 [Welsh Privateers] green
-  Henry Morgan        85 120 470
-  Bartholomew Roberts 88 110 510
+  Henry Morgan        85 120 1000
+  Bartholomew Roberts 88 110 550
+  Rowboat Raiders     25 10 3
 ```
 
 ### Slope Chart
@@ -571,6 +628,10 @@ Cannon Battery t: Guns
 Provisions t: Stores
   Rum 110
   Hardtack 70
+  Salt Pork 85
+  Citrus 60
+  Fresh Water 95
+  Ship's Biscuit 40
 ```
 
 ### Sunburst (treemap sunburst)
@@ -650,18 +711,26 @@ abs          e: Warm-up
 ```dgmo
 bracket Grand Line Cup
 
-rounds 
-  Skirmish orange 
+rounds
+  Skirmish orange
   Clash green
   Fleet Final yellow
 
+tag Ship as s
+  Galleon red
+  Frigate blue
+  Sloop green
+  Brigantine purple
+  Schooner orange
+  Corsair teal
+
 [Red Fleet] red
-  seed 1 Black Pearl
-  seed 2 Queen Anne
-  seed 3 Sea Serpent
-  seed 4 Jolly Roger
-  seed 5 Kraken
-  seed 6 Barnacle Betty
+  seed 1 Black Pearl s: Galleon
+  seed 2 Queen Anne s: Frigate
+  seed 3 Sea Serpent s: Sloop
+  seed 4 Jolly Roger s: Brigantine
+  seed 5 Kraken s: Schooner
+  seed 6 Barnacle Betty s: Corsair
   Sea Serpent beats Barnacle Betty 2-1
   Jolly Roger beats Kraken 2-0
   Black Pearl beats Jolly Roger 3-1
@@ -669,12 +738,12 @@ rounds
   Black Pearl beats Queen Anne 4-2
 
 [Blue Fleet] blue
-  seed 1 Flying Dutchman
-  seed 2 Salty Dog
-  seed 3 Grog Hound
-  seed 4 Marauder
-  seed 5 Tidewater
-  seed 6 Coral Cutlass
+  seed 1 Flying Dutchman s: Galleon
+  seed 2 Salty Dog s: Frigate
+  seed 3 Grog Hound s: Sloop
+  seed 4 Marauder s: Brigantine
+  seed 5 Tidewater s: Schooner
+  seed 6 Coral Cutlass s: Corsair
   Grog Hound beats Coral Cutlass 2-1
   Marauder beats Tidewater 2-1
   Flying Dutchman beats Marauder 3-0
@@ -689,19 +758,21 @@ Black Pearl beats Flying Dutchman 4-3
 ```dgmo
 clock Crew standups
 direction-lr
-
+Havana as Port Royal Watch
+London as Admiralty Dock
+Lisbon as Lisbon Harbor
 Tokyo as Deckhand
-Los Angeles as West coast
-New York as Dani (NY)
-London as Quartermaster
 ```
 
 ### Countdown
 
 ```dgmo
-countdown New Year
-since 2026-01-01
-on-day 🎉 Happy New Year!
+countdown Peg-leg Pete's Birthday Bash
+since 1971-03-14T20:00
+since-label Pete turns Nth — hoist the colors!
+tz America/New_York
+on-day 🎂 Fire the cannons, Pete's another year older!
+note **Plunder the cake.** Bring rum, Captain's orders.
 ```
 
 ### Countdown (recurring, numbered)
@@ -774,69 +845,121 @@ target 100
 ### Cycle Diagram
 
 ```dgmo
-cycle The Pirate Raid Cycle
+cycle Raid Cycle with a Refit Loop
 
 center RAID
+circle-nodes
 autonumber
 
-Scout blue
-  Spot merchant vessels from afar
+tag phase as p
+  Hunt blue
+  Fight orange
+  Feast red
 
-Pursue green
-  Raise the colors, trim the sails
-
-Board orange
-  Swing across and seize the deck
-
-Celebrate red
-  Divide the spoils, then repair
+Spot a Sail p:Hunt
+  Lookout cries from the crow's nest
+Pursue p:Hunt
+  Trim the sails, close the gap
+Board p:Fight
+  Grappling hooks and cutlasses
+Plunder p:Fight
+  Strip the hold
+Split Shares p:Feast
+  Quartermaster deals the haul
+Refit p:Feast
+  Patch the hull, restock the rum
+  -Back on the hunt-> Pursue
 ```
 
 ### Journey Map
 
 ```dgmo
-journey-map A Cabin Boy's First Voyage
+journey-map The Quartermaster's Long Count
 
-persona Squidlips Sam color: blue
-  Greenhorn cabin boy, first time at sea
-  Sworn to the crew but quietly terrified
+persona Quartermaster color: orange
+  Keeps the ledger and the peace
+  Trusts no one, counts everything
 
-[Signing On]
-  Sign the articles score: 4, emotion: Hopeful
-    description: Captain reads the code aloud — pay shares, no women aboard, lights out at 8
+tag Place as pl
+  Hold blue
+  Cabin purple
+  Ashore green
 
-[The Tempest]
-  Caught in a squall off the reef score: 1, emotion: Terrified
-    pain: Two crewmates lost overboard before dawn
-    thought: Maybe the merchant fleet wasn't so bad after all
-  Dawn, and she still floats score: 3, emotion: Relieved
+[Setting Out]
+  Inventory the hold score: 3, emotion: Careful, pl: Hold
+    description: 40 casks counted in 2 hours
+    pain: Manifest and hold disagree
+    opportunity: Chalk-mark every counted cask
+    thought: Short one cask of rum
+  Draft the articles score: 4, emotion: Satisfied, pl: Cabin
+    description: 31 hands signed by dawn
+    pain: Two sailors sign with crosses
+    opportunity: Read each clause aloud
+    thought: Fair shares for all
 
-[The Prize]
-  Strike the colors score: 5, emotion: Triumphant
-    description: Heavy with silver from the Veracruz mines
+[The Plunder]
+  Weigh the silver score: 5, emotion: Gleeful, pl: Hold
+    description: 900 pounds, 3 weighings
+    pain: Scale sticks in rough seas
+    opportunity: Weigh twice, witness each count
+    thought: Heavier than hoped!
+  Crew demands extra shares score: 1, emotion: Furious, pl: Cabin
+    description: 12 hands demand a second share
+    pain: The Bosun wants double
+    opportunity: Offer bonus pay for watch duty
+    thought: Mutiny over maths
+  Cook the books score: 2, emotion: Uneasy, pl: Cabin
+    description: 2 ledgers, 1 hidden
+    pain: Smudged ink gives it away
+    opportunity: Burn the second set
+    thought: Nobody counts better
 
-[Homecoming]
-  Bury a share on the island score: 5, emotion: Proud
-    thought: Three doubloons hidden where only he can find them
-  Back to the Rusty Anchor score: 4, emotion: Content
-    opportunity: Next time he signs on as a full hand, not a boy
+[Landfall]
+  Split the treasure score: 4, emotion: Relieved, pl: Ashore
+    description: 1 quay, 31 shares, 0 disputes
+    pain: Harbour clerk wants a cut
+    opportunity: Seal each share in a pouch
+    thought: Every coin accounted
+  Pay off the crew score: 5, emotion: Proud, pl: Ashore
+    description: 31 handshakes by sundown
+    pain: One sailor owes the cook
+    opportunity: Offer a berth next run
+    thought: Fair is fair
 ```
 
 ### Map
 
 ```dgmo
-map Follow-the-Sun Support Desk
+map Plunder Route to the Gulf
 
-hours 9-17
-workweek mon-fri
+tag Port of Call as p
+  Home Port red
+  Friendly green
+  Spanish Prize orange
 
-poi San Francisco clock label: West
-poi Denver US-CO clock label: Central
-poi Miami clock label: East 
+tag Leg as l
+  Outbound blue
+  Homeward purple
 
-route Houston
-  ~> Chicago
-  ~> Washington
+poi 25.05 -77.35 as nassau label: Nassau, p: Home Port, size: 100
+  note Weigh anchor
+    Captain sets course at dawn.
+poi 23.13 -82.36 as havana label: Havana, p: Spanish Prize, size: 110
+  note Plunder the harbour
+    Powder Monkey scouts the **gun line**.
+poi 23.2 -84.2 as offshore label: Off the Cape
+poi 21.7 -85.4 as capesan label: Cabo San Antonio
+  note Round the cape
+    Navigator reads the trade winds.
+poi 20.4 -86.9 as cozumel label: Cozumel, p: Friendly, size: 70
+  note Landfall
+    Split the treasure here.
+
+route nassau
+  -sail west-> havana l: Outbound
+  -> offshore l: Outbound
+  -round the cape-> capesan l: Outbound
+  -> cozumel l: Outbound
 ```
 
 ### Org Chart
@@ -894,18 +1017,30 @@ Blackbeard r: Captain, s: Revenge
 ### Ownership Chart
 
 ```dgmo
-ownership Dread Fleet Holdings
+ownership Dutch East India Company
 tag Jurisdiction as j
-  Tortuga blue
-  Nassau  green
-  Cayman  orange
+  Amsterdam blue
+  Zeeland green
+  Batavia orange
 
-Dread Fleet Holdings  j: Tortuga
-  The parent company
-  100% Revenge Shipping Ltd  j: Tortuga
-    Owns the flagship
-  80% Serpent Salvage Co  j: Nassau
-    Wreck recovery
+Heeren XVII  j: Amsterdam, type: trust
+  The seventeen governing directors
+  100% Dutch East India Company  j: Amsterdam
+    Chartered 1602
+    50% Amsterdam Chamber  j: Amsterdam
+      Largest shareholder
+    25% Zeeland Chamber  j: Zeeland
+      Middelburg
+    25% Batavia Council  j: Batavia, type: partnership
+      Governs Asian trade posts
+
+Governor-General  j: Batavia, type: individual
+  Runs the Asian trade
+  10% -> Batavia Council
+
+Stadtholder  j: Amsterdam, type: individual
+  Shareholder of the Republic
+  5% -> Amsterdam Chamber
 ```
 
 ### Pyramid Diagram
@@ -1014,20 +1149,27 @@ threats
 ### Swimlane
 
 ```dgmo
-swimlane Weekly Publishing
+swimlane Planning a Raid
 direction-lr
 
-lane Writer gray
-  Draft Post -> Review
-  Revise -> Review
-lane Editor blue
-  <Review>
-    -changes-> Revise
-    -ok-> Schedule
-  Schedule -> Publish
-  Publish -> Promote
-lane Social green
-  Promote
+[Plan]
+  lane Captain red
+    Set Course -> <Worth the risk?>
+    <Worth the risk?>
+      -no-> (!Stay in Port)
+      -yes-> Brief Crew
+    Brief Crew -> Chart Route
+  lane Navigator blue
+    Chart Route -> Man Cannons
+[Raid]
+  lane Bosun orange
+    Man Cannons -> Board Prize
+  lane Captain red
+    Board Prize -> Count Haul
+[Share]
+  lane Quartermaster green
+    Count Haul -> Split Shares
+    Split Shares -> (Paid Out) success
 ```
 
 ### BPMN process (swimlane pools)
@@ -1074,173 +1216,90 @@ pool Insurer
 tech-radar Pirate Operations Radar — Q2 1718
 
 rings
-  Full Sail 
+  Full Sail
   Trial Run
-  Spyglass
   Davy Jones
 
-Tactics quadrant: top-right
+Tactics quadrant: top-right, color: purple
   Ambush at Dawn ring: Full Sail, trend: stable
-    Our most reliable boarding tactic. **90% success rate** when
-    approaching from the east with the sun behind us.
-    - Crew morale peaks at dawn — grog hasn't worn off yet
-    - Reduced cannon fire needed: *3 volleys* vs 8 at midday
-    - See [battle log](https://wiki.pirates.example/dawn-ambush)
   Boarding Parties ring: Full Sail, trend: stable
-    Standard 20-man teams equipped with **cutlasses**, *grappling hooks*,
-    and smoke pots. Training regimen updated after the *Tortuga Incident*.
+  Grappling Volleys ring: Full Sail, trend: up
   Decoy Flags ring: Trial Run, trend: up
-    Flying false colours until within cannon range. Early results
-    are promising — merchant ships drop anchor **40% more often**
-    when they see a Dutch East India flag.
-    - Works best in *foggy conditions*
-    - Risk: Royal Navy ships sometimes call the bluff
   Smoke Screens ring: Trial Run, trend: new
-    Burning wet straw and tar barrels on approach. Visibility drops to
-    **under 10 metres** — perfect for sneaking alongside.
-  Kraken Diplomacy ring: Spyglass, trend: new
-    Exploring alliances with *sea monsters*. Negotiations ongoing
-    but the Kraken's demands are... unreasonable.
-    - Wants **50% of all treasure** plus exclusive fishing rights
-    - Communication barrier: only speaks in bubbles
   Night Raids ring: Trial Run, trend: up
-    Blackened sails and muffled oars. Three successful raids on
-    *sleeping harbours* this quarter. Key constraint: **no moonlight**.
+  Kraken Diplomacy ring: Trial Run, trend: new
+  Fire Ships ring: Trial Run, trend: new
   Ramming ring: Davy Jones, trend: down
-    Costs more in hull repairs than it's worth. The *HMS Splinter*
-    incident of 1716 proved this conclusively.
 
-Vessels quadrant: top-left
+Vessels quadrant: top-left, color: blue
   Brigantine ring: Full Sail, trend: stable
-    Our workhorse. Fast, manoeuvrable, carries **18 cannons**.
-    - Crew capacity: 100 pirates
-    - Top speed: *11 knots* in fair wind
-    - Draft shallow enough for **coastal ambushes**
   Sloop ring: Full Sail, trend: up
-    Fastest ship in the fleet. Only **6 cannons** but can outrun
-    anything the Royal Navy sends. Perfect for *reconnaissance*
-    and courier runs between hideouts.
   War Galleon ring: Trial Run, trend: up
-    Captured from the Spanish fleet. Massive firepower but
-    **slow to turn** — best for convoy raids, not chases.
-    - 42 cannons across *three gun decks*
-    - Requires 200+ crew to operate effectively
-    - Ongoing hull repairs from [Battle of Nassau](https://wiki.pirates.example/nassau)
-  Frigate ring: Spyglass, trend: new
-    Intercepted blueprints from a *British shipyard*. Could be our
-    next flagship if we can find enough **seasoned carpenters**.
-  Junk Rig ring: Spyglass, trend: new
-    Far Eastern design with **battened sails** — easier to handle
-    in storms and requires *fewer crew*. Trader Wong demonstrated
-    one in Macao harbour.
+  Frigate ring: Trial Run, trend: new
+  Junk Rig ring: Trial Run, trend: new
   Longboat ring: Davy Jones, trend: down
-    Too slow, too small, too leaky. Last three longboat missions
-    ended in **catastrophic sinkings**. Retired from active duty.
 
-Plunder Targets quadrant: bottom-left
+Plunder Targets quadrant: bottom-left, color: orange
   Merchant Convoys ring: Full Sail, trend: stable
-    Core revenue stream — **78% of total plunder**. East India
-    Company ships running the spice route remain most lucrative.
-    - Average haul: *4,200 doubloons* per convoy
-    - Best intercepted near the [Windward Passage](https://wiki.pirates.example/windward)
-    - Seasonal peak: July–September during *monsoon trade runs*
   Spanish Treasure Fleets ring: Full Sail, trend: stable
-    The **crown jewels** of piracy. Annual fleet carries gold,
-    silver, and emeralds from the New World. Requires *coordinated
-    multi-ship ambush* but one raid funds operations for a year.
   Port Raids ring: Trial Run, trend: up
-    Shifting from sea-only operations. The raid on *Port-de-Paix*
-    yielded **12,000 doubloons** and a warehouse of rum.
   Rival Pirates ring: Trial Run, trend: new
-    Controversial but profitable. Blackbeard's crew carries
-    **more gold** than most merchants. Ethics committee (the parrot)
-    has filed an objection.
-  Royal Treasury Ships ring: Spyglass, trend: new
-    High risk, astronomical reward. Requires:
-    - Inside information from *corrupt harbourmasters*
-    - At least **3 allied ships** for the blockade
-    - A really good escape plan
-  Whaling Ships ring: Spyglass, trend: stable
-    Moderate value — whale oil fetches **decent prices** in European
-    markets. But the ships fight back *hard*.
+  Royal Treasury Ships ring: Trial Run, trend: new
+  Whaling Ships ring: Davy Jones, trend: stable
   Fishing Villages ring: Davy Jones, trend: down
-    Terrible ROI and **bad for reputation**. The parrot union
-    filed a formal complaint. We're pirates, not bullies.
 
-Crew Welfare quadrant: bottom-right
+Crew Welfare quadrant: bottom-right, color: green
   Grog Rations ring: Full Sail, trend: stable
-    Non-negotiable. Cutting grog rations caused the *Great Mutiny
-    of 1716*. Current allocation: **2 pints per day** per pirate.
-    - Premium rum reserved for post-battle celebrations
-    - Watered grog for the night watch (safety first)
   Code of Conduct ring: Full Sail, trend: stable
-    Our **Articles of Agreement** — fair share of plunder, compensation
-    for injuries, voting rights on major decisions. *Democracy at sea.*
-  Sea Shanty Program ring: Trial Run, trend: new
-    Hired a shanty master from *Liverpool*. Crew productivity up
-    **25%** during long voyages. Current repertoire:
-    - "Yo Ho Ho and a Bottle of Rum" — *morale boost*
-    - "What Shall We Do with a Drunken Sailor" — **work efficiency**
-    - "Haul Away Joe" — anchor duty motivation
-  Dental Plan ring: Spyglass, trend: up
-    Exploring options. Most crew down to **4 teeth** on average.
-    Parley with a Port Royal dentist scheduled for Q3 1718.
-    - Estimated cost: *3 doubloons per extraction*
-    - [Tooth census results](https://wiki.pirates.example/dental)
   Parrot Companions ring: Full Sail, trend: up
-    Every pirate deserves a **shoulder companion**. Proven benefits:
-    - *Scouts* that can spot sails at 3x human range
-    - Morale boost: crew happiness up **30%**
-    - Built-in alarm system for surprise attacks
-  Retirement Fund ring: Spyglass, trend: new
-    Proposal to set aside **5% of all plunder** for retirement.
-    Controversial — most pirates don't expect to *live that long*.
+  Sea Shanty Program ring: Trial Run, trend: new
+  Dental Plan ring: Trial Run, trend: up
+  Retirement Fund ring: Trial Run, trend: new
   Plank Walking ring: Davy Jones, trend: down
-    Terrible for recruitment and **crew retention**. Modern pirates
-    prefer *marooning* — at least they get a pistol and a bottle.
 ```
 
 ### Venn Diagram
 
 ```dgmo
 venn Pirate Skill Overlap
+proportional
 
-Swordsmanship as sw red
-Navigation as nav blue
-Leadership as lead green
+Swordsmanship as sw red size: 90
+Navigation as nav blue size: 60
+Leadership as lead green size: 35
 
-sw + nav        Sea Raiders
-nav + lead      Voyager Captains
-sw + lead       Buccaneer Chiefs
-sw + nav + lead Legendary Pirates
+sw + nav size: 20
+nav + lead size: 12
+sw + lead size: 10
+sw + nav + lead size: 5
 ```
 
 ### Word Cloud
 
 ```dgmo
 wordcloud Pirate Skills
+size 12, 110
 
-// word weight (higher = larger)
 swordsmanship 100
-navigation    72
-gunnery       54
-seamanship    46
-plundering    34
-leadership    28
-cartography   24
-intimidation  20
-sailing       17
-knot-tying    14
-lookout       12
-cooking       10
-carpentry     8
-parley        7
-fishing       6
-rum-rationing 5
-mutiny        4
-patch-sails   4
-swabbing      3
-shanties      3
+navigation    70
+gunnery       48
+seamanship    38
+plundering    30
+leadership    22
+cartography   18
+intimidation  14
+sailing       11
+knot-tying    9
+lookout       8
+cooking       6
+carpentry     5
+parley        4
+fishing       3
+rum-rationing 3
+mutiny        2
+patch-sails   2
+swabbing      1
+shanties      1
 ```
 
 ## Project
@@ -1326,37 +1385,47 @@ marker 1718-05-14 Ransom Deadline red
 ### Kanban Board
 
 ```dgmo
-kanban Crew Tasks
+kanban Fleet Repairs by Ship
+
+active-tag Ship
+
+tag Ship as s
+  Black Pearl purple
+  Revenge red
+  Fortune blue
+  Mermaid teal
 
 tag Priority as p
-  Low blue
-  Medium yellow
-  High orange
-  Critical red
+  Low gray
+  High green
 
-tag Watch as w
-  Morning green
-  Afternoon yellow
-  Night purple
-
-[Backlog] blue
-  Repair the foretops'l p: Low, w: Morning
+[Backlog] gray
+  Repair the foretop sail s: Revenge, p: Low
     Mend after the last storm
-  Reinforce the gunwales p: Medium, w: Afternoon
+  Reinforce the gunwales s: Fortune, p: High
+    Two planks are rotting
+  Rig a second anchor s: Black Pearl, p: Low
+  Splice the mooring lines s: Mermaid, p: Low
 
-[In Progress] yellow
-  Caulk the hull seams p: High, w: Afternoon
+[In Progress] teal wip: 4
+  Caulk the hull seams s: Revenge, p: High
     Hold has been taking water
-  Restock powder kegs p: High, w: Morning
+  Restock powder kegs s: Black Pearl, p: High
     Last batch ran damp
+  Chart the shoals s: Fortune, p: Low
+  Oil the capstan s: Mermaid, p: Low
 
 [Blocked] red
-  Find a new sailmaker p: Critical, w: Morning
+  Find a new sailmaker s: Black Pearl, p: High
     Old one took ill at last port
+  Buy fresh tar s: Mermaid, p: High
+    Port merchants out of stock
 
-[Done] green
-  Inventory the hold p: Medium, w: Night
-  Sharpen the cutlasses p: Low, w: Night
+[Done] green collapsed
+  Inventory the hold s: Fortune, p: Low
+  Sharpen the cutlasses s: Revenge, p: Low
+  Hoist the colours s: Black Pearl, p: Low
+  Stow the cannon s: Revenge, p: High
 ```
 
 ### PERT
@@ -1364,30 +1433,55 @@ tag Watch as w
 ```dgmo
 pert Pirate Voyage to the Atoll
 time-unit w
-default-confidence medium
+default-confidence high
+active-tag Crew
 
-voyage approved 0
+tag Crew as c
+  Captain blue
+  Quartermaster green
+  Navigator purple
+  Bosun orange
+
+voyage approved 0 c: Captain
   -> recruit crew
+  -> careen hull
+  -> chart course
+  -> bribe harbormaster
 
-[outfit ship]
-  recruit crew 1 2 4 as rc
-    -> load powder
-  careen hull 1.5
-    -> load powder
-  load powder 0.5 1 2
-    -> sail to atoll
+recruit crew 1 2 6 c: Bosun
+  -> load powder
+  -> drill gunners
 
-sail to atoll 5
+careen hull 2 c: Bosun
+  -> load powder
+
+load powder 0.5 1 1.5 c: Quartermaster
+  -> sail to atoll
+
+drill gunners 1 1 1.5 c: Bosun
+  -> sail to atoll
+
+chart course 1 3 9 c: Navigator
+  -> sail to atoll
+
+bribe harbormaster 0.5 0.5 1 c: Captain
+  -> sail to atoll
+
+sail to atoll 4 5 7 c: Navigator
   -> count gold
   -> repair hull
+  -> bury chest
 
-count gold 1 2 3
+count gold 1 1 2 c: Quartermaster
   -> divvy shares
 
-repair hull 3
+repair hull 2 c: Bosun
   -> divvy shares
 
-divvy shares 1 2 3
+bury chest 1 4 10 c: Captain
+  -> divvy shares
+
+divvy shares 0.5 1 1 c: Quartermaster
 ```
 
 ### RACI Matrix
@@ -1546,30 +1640,41 @@ deployment
 ```dgmo
 class Ship Class Hierarchy
 
-interface Vessel
+Vessel [abstract] blue
+  # name: string
   + sail(): void
+
+Ship extends Vessel
+  # crew: number
   + anchor(): void
 
-abstract Ship implements Vessel
-  # name: string
-  # crew: number
-  + getName(): string
-
-Galleon extends Ship
+Warship extends Ship red
   - cannons: number
   + fire(): void
 
-Sloop extends Ship
+Galleon extends Warship red
+  - treasureHold: number
+  + plunder(): void
+
+ManOWar extends Galleon red
+  - gunDecks: number
+  + broadside(): void
+
+Frigate extends Warship red
+  - speed: number
+  + chase(): void
+
+Sloop extends Ship green
   - speed: number
   + flee(): void
 
-enum ShipType
-  Galleon
+ShipType [enum]
   Sloop
-  Frigate
+  Galleon
+  ManOWar
 
 Ship
-  -> ShipType has type
+  -> ShipType : has type
 ```
 
 ### Entity Relationship
@@ -1701,7 +1806,7 @@ tag Hold as h
 
 Treasure w: Priceless, h: Treasury
   Gold collapsed
-    Doubloons description: Spanish-minted, coin of the realm
+    Doubloons description: "Spanish-minted, coin of the realm"
     Ingots
     Rings
   Gems
@@ -1714,7 +1819,7 @@ Spirits w: Prized, h: Galley
   Rum w: Prized
     Dark Rum
     Spiced Rum
-    Grog description: Watered rum, the crew's daily ration
+    Grog description: "Watered rum, the crew's daily ration"
   Whiskey
   Wine w: Prized, collapsed
     Port
@@ -1773,46 +1878,67 @@ Galley w: Idlers
   Carpenter
 ```
 
+### Mindmap with math
+
+```dgmo
+mindmap The Navigator's Reckoning
+
+// `$…$` turns into plain text math: ^ raises, _ lowers, \times and \alpha are symbols.
+Dead Reckoning
+  description: Where we are, from where we were — $d = v \times t$
+  Speed $v$ in knots
+  Time $t$ since the last fix
+  Drift $\Delta x$ from the current
+Celestial Fix
+  Sun altitude $\alpha \approx 52^\circ$
+  Star sights $\ge 3$ for a fix
+  Error grows like $\sigma \sqrt n$
+Charts
+  Scale $1:10^5$
+  Grid $x_1 \ldots x_n$
+  Sea area $\approx 3.6 \times 10^8$ km²
+```
+
 ### Sequence Diagram
 
 ```dgmo
-sequence Treasure Hunt App
+sequence Raid on Port Royal
 
-tag Concern as c
-  Search blue
-  Claims green
-  Notifications orange
+tag Phase as p
+  Scout blue
+  Plunder green
+  Danger red
 
-User is an actor
+Captain is an actor
+Navigator is an actor
 
-[Treasure Service]
-  TreasureAPI
-  MapDB is a database
-  NotifyQueue is a queue
+[Flagship]
+  Spyglass
+  Cannons
+  Hold is a database
 
-User -Search nearby loot-> WebApp
-WebApp -GET /treasures?nearby-> TreasureAPI c: Search
-TreasureAPI -Find within 5nm-> MapDB c: Search
-note
-  - check location
-  - use compass
-MapDB -3 results-> TreasureAPI
-TreasureAPI -locations-> WebApp
-WebApp -Show treasure map-> User
+[Port]
+  Harbor
+  Fort
 
-== Claim ==
+Captain ~Set course~> Navigator p: Scout
+Navigator ~Plot route~> Spyglass p: Scout
+Spyglass ~Fort sighted~> Captain p: Scout
 
-User -Claim chest #42-> WebApp
-WebApp -POST /claim-> TreasureAPI c: Claims
-if chest available
-  TreasureAPI -Set status = claimed-> MapDB c: Claims
-  MapDB -OK-> TreasureAPI
-  TreasureAPI ~treasure.claimed~> NotifyQueue c: Notifications
-  TreasureAPI -Claim accepted-> WebApp
-  WebApp -500 doubloons earned!-> User
+== Engage ==
+
+Captain -Fire at will-> Cannons p: Danger
+Cannons -Broadside-> Fort p: Danger
+if fort returns fire
+  Fort -Cannonball-> Cannons p: Danger
+  Cannons -Hull damaged-> Captain p: Danger
 else
-  TreasureAPI -409 Already claimed-> WebApp
-  WebApp -Too slow, matey!-> User
+  Fort -Surrender-> Harbor p: Plunder
+
+== Plunder ==
+
+Captain -Load the loot-> Hold p: Plunder
+Hold -Stored-> Captain p: Plunder
 ```
 
 ### Sitemap
@@ -1828,28 +1954,37 @@ tag Access
 tag Page
   Landing purple
   Form orange
-  Content cyan 
+  Content cyan
 
 Home Access: Public, Page: Landing
   -shop-> Shop
   -join-> Enlist
-  -map-> Treasure Map
+  -sign in-> Login
+  -raids-> Raid Calendar
   -> [Port Market]
 
 [Port Market]
   Shop Access: Public, Page: Content
     -buy-> Checkout
-
   Checkout Access: Crew Only, Page: Form
-    -purchased-> Ship Log 
+    -purchased-> Ship Log
 
-[Crew Quarters]
+[Account]
   Enlist Access: Public, Page: Form
     -enlisted-> Ship Log
-
+  Login Access: Public, Page: Form
+    -welcome aboard-> Ship Log
+    -forgot-> Reset Password
+  Reset Password Access: Public, Page: Form
+  Change Password Access: Crew Only, Page: Form
   Ship Log Access: Crew Only, Page: Content
-    -voyage-> Treasure Map
+    -voyage-> Raid Calendar
 
+[Raid Planning]
+  Raid Calendar Access: Crew Only, Page: Content
+    -book-> Schedule Raid
+    -view-> Treasure Map
+  Schedule Raid Access: Captain, Page: Form
   Treasure Map Access: Captain, Page: Content
 ```
 
@@ -1857,63 +1992,59 @@ Home Access: Public, Page: Landing
 
 ```dgmo
 state Ship Battle Lifecycle
+direction-tb
+
+tag Stance as s
+  Calm blue
+  Attack red
+  Cunning orange
+  Spoils green
+  Doom gray
 
 [*] -> Sailing
-
-Sailing
-  -enemy spotted-> BattleStations
-
-[Losses] gray
-  Captured -> [*]
-  Sinking -> [*]
-
-[Aftermath] teal
-  Victorious
-    -loot taken-> Sailing
-
-  Retreating
-    -escaped-> Sailing
-    -caught-> Captured
-
-[Combat] red
-  Engaging
-    -alongside-> Boarding
-    -hull breach-> Sinking
-    -outgunned-> Retreating
-
-  Boarding
-    -crew wins-> Victorious
-    -crew loses-> Captured
-
-BattleStations
-  -in range-> Engaging
-  -enemy retreats-> Sailing
+Sailing s: Calm
+  -enemy spotted-> Engaging
+Engaging s: Attack
+  -boarders ready-> Boarding
+  -outgunned-> Fleeing
+Boarding s: Attack
+  -crew wins-> Plundering
+  -crew loses-> Captured
+Fleeing s: Cunning
+  -escaped-> Sailing
+Plundering s: Spoils
+  -loot taken-> Sailing
+Captured s: Doom
+  -> [*]
 ```
 
 ### Version Control
 
 ```dgmo
-version-control Feature Branch Workflow
+version-control Pirate Website Release Voyage
 
 main
-  Initial commit
-  Add README
+  Set sail
+  Add plunder calculator
+  note Never sail without a tagged release
 
-develop from main
-  Set up CI
-  Add test suite
+feature/jolly-roger-theme from main purple
+  Skull and bones logo
+  Dark mode: night watch
 
-feature/login from develop
-  Login form
-  Form validation
-
-develop
-  merge feature/login
-  Address review notes
+feature/ship-leaderboard from main teal
+  Rank the crews
+  Add shares splitter
 
 main
-  merge develop tag: v1.0.0
-  Hotfix typo type: highlight
+  merge feature/jolly-roger-theme tag: v1.1.0
+  merge feature/ship-leaderboard tag: v1.2.0
+
+hotfix/kraken from main red
+  Patch the kraken bug type: highlight
+
+main
+  merge hotfix/kraken tag: v1.2.1
 ```
 
 ### Wireframe
@@ -1954,41 +2085,41 @@ wireframe Pirate Crew Portal
 ### Event Line
 
 ```dgmo
-event-line Product Milestones
-//no-scale
-now 2022-06
+event-line The Black Pearl Legend
 no-box
 
-tag Track as t
-  Product blue
-  Growth green
-  Funding purple
+tag Deed as t
+  Voyage blue
+  Plunder orange
+  Battle red
+  Crew green
+  Treasure purple
 
-[Early Days]
-  2019-03 Idea sketched  t: Product
-    A weekend prototype becomes a real plan.
-  2019-09 Private beta  t: Product
-    First fifty users kick the tires.
+[The Mutiny Years]
+  1712-03 Captain takes the helm  t: Crew
+    The Black Pearl gets a new master and a skeleton crew.
+  1712-06 Set course for Tortuga  t: Voyage
+    First long crossing under the black flag.
 
-[Scaling Up]
-  2020-06 Seed round  t: Funding
-    **$2M** raised to grow the team.
-  2021-01 Public launch  t: Product
-    Open to everyone, no waitlist.
-  2021-11 100k users  t: Growth
-    Word of mouth does the heavy lifting.
+[The Golden Age]
+  1715-06 Spanish galleon taken  t: Plunder
+    Forty chests of doubloons.
+  1715-09 Siege of Port Royal  t: Battle
+    The harbour guns fall silent.
+  1716-02 Shares split  t: Treasure
+    Every sailor draws a fair cut.
 
-[Going Long]
-  2023-04 Series A  t: Funding
-    Expansion into new markets.
-  2024-08 1M users  t: Growth
-    A milestone years in the making.
+[Last Voyages]
+  1719-04 Kraken sighted  t: Battle
+    **Three** longboats lost to the deep.
+  1721-11 Landfall at Skull Island  t: Voyage
+    The map finally leads somewhere.
+  1722-01 Hoard buried  t: Treasure
+    Only the Navigator knows the spot.
 
 [What's Next]
-  TBD Series B  t: Funding
-    Raising when the metrics line up — no date yet.
-  TBD Mobile app  t: Product
-    On the roadmap, not yet scheduled.
+  TBD Retire to the Caribbean  t: Crew
+    Quartermaster keeps the ledger.
 ```
 
 ### Block
@@ -2019,32 +2150,37 @@ tag Layer as l
 ```dgmo
 boxes-and-lines Pirate Fleet Command
 
-tag Status as s
-  Operational green
-  Damaged red
-  Building blue default
+tag Side as t
+  Pirate green
+  Navy red
+  Smuggler yellow
+  Harbor blue default
 
-heat Crew red green
-active-tag Status
-
-Flagship s: Operational, heat: 120
-  -> [Harbor Defenses]
-  -> IntelNetwork
+Flagship t: Pirate
+  -orders-> [Harbor Defenses]
+  -scouts-> IntelNetwork
 
 [Harbor Defenses]
-  FortCannon s: Operational, heat: 40
-    -> Watchtower
-  Watchtower s: Operational, heat: 12
-  SeaMines s: Building, heat: 6
+  FortCannon t: Harbor
+    -covers-> Watchtower
+  Watchtower t: Harbor
+  SeaMines t: Harbor
 
-IntelNetwork s: Operational, heat: 35
-  -> SpyRing
-  -> SignalFlags
+IntelNetwork t: Pirate
+  -hires-> SpyRing
+  -reads-> SignalFlags
 
-SpyRing s: Operational, heat: 18
-  -> [Harbor Defenses]
+SpyRing t: Smuggler
+  -warns-> [Harbor Defenses]
 
-SignalFlags s: Damaged, heat: 8
+SignalFlags t: Pirate
+
+NavyFrigate t: Navy
+  -blockades-> [Harbor Defenses]
+NavyCutter t: Navy
+  -hunts-> SmugglerSloop
+SmugglerSloop t: Smuggler
+  -trades-> SpyRing
 ```
 
 ## Live link
