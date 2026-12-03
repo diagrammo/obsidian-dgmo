@@ -35,6 +35,10 @@ updates:
     ignore:
       - dependency-name: '@diagrammo/*'
       - dependency-name: '*-dgmo'
+      # Obsidian provides CodeMirror and Lezer at runtime (esbuild marks them
+      # external), so these follow the obsidian package's peer pins, not npm.
+      - dependency-name: '@codemirror/*'
+      - dependency-name: '@lezer/*'
     groups:
       npm-minor-patch:
         applies-to: version-updates
