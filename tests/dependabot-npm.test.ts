@@ -17,9 +17,7 @@ function npmEntry(): string {
   const entries = read('.github/dependabot.yml')
     .split(/^\s*- package-ecosystem:/m)
     .slice(1);
-  const npm = entries.find((e) =>
-    /^\s*['"]?npm['"]?\s*$/m.test(e.split('\n')[0])
-  );
+  const npm = entries.find((e) => /^\s*['"]?npm['"]?\s*$/m.test(e.split('\n')[0]));
   if (!npm) throw new Error('dependabot.yml has no npm entry');
   return npm;
 }
@@ -36,13 +34,9 @@ describe('Dependabot npm version updates', () => {
   });
 
   it('puts only minor and patch bumps in the group that merges itself', () => {
-    const group = npmEntry().match(
-      /^\s*npm-minor-patch:\s*\n((?:\s{8,}.*\n?)+)/m
-    )?.[1];
+    const group = npmEntry().match(/^\s*npm-minor-patch:\s*\n((?:\s{8,}.*\n?)+)/m)?.[1];
     expect(group, 'the npm-minor-patch group').toBeDefined();
-    const types = [
-      ...(group ?? '').matchAll(/^\s*- ['"]?(\w+)['"]?\s*$/gm),
-    ].map((m) => m[1]);
+    const types = [...(group ?? '').matchAll(/^\s*- ['"]?(\w+)['"]?\s*$/gm)].map((m) => m[1]);
     expect(types.sort()).toEqual(['minor', 'patch']);
   });
 
@@ -53,15 +47,37 @@ describe('Dependabot npm version updates', () => {
   });
 });
 
+describe('pnpm overrides', () => {
+  // Dependabot regenerates the lockfile with pnpm 11, which reads overrides only
+  // from pnpm-workspace.yaml. One left only in package.json's `pnpm` field is
+  // dropped from its lockfile, and CI's frozen install refuses the PR
+  // (diagrammo/diagrammo#2658). A package.json copy may stay for pnpm 9.
+  it('keeps every package.json override in pnpm-workspace.yaml too', () => {
+    const pkg = JSON.parse(read('package.json')) as { pnpm?: { overrides?: Record<string, string> } };
+    const wanted = Object.entries(pkg.pnpm?.overrides ?? {});
+    if (wanted.length === 0) return;
+    const block = read('pnpm-workspace.yaml').match(/^overrides:\s*\n((?:[ \t]+.*\n?)+)/m)?.[1] ?? '';
+    const unq = (s: string) => s.trim().replace(/^['"]|['"]$/g, '');
+    const have = new Map(
+      block
+        .split('\n')
+        .filter((l) => /^\s+[^#\s]/.test(l))
+        .map((l) => {
+          const i = l.search(/['"]?:\s/);
+          const k = l.slice(0, l.indexOf(':', i)).trim();
+          return [unq(k), unq(l.slice(l.indexOf(':', i) + 1))] as const;
+        })
+    );
+    for (const [k, v] of wanted) expect(have.get(k), k).toBe(v);
+  });
+});
+
 describe('lockfile-age.py', () => {
   const lock = (pkgs: string[]) =>
     `lockfileVersion: '9.0'\n\nimporters:\n\n  .:\n    dependencies: {}\n\npackages:\n\n${pkgs
       .map((p) => `  '${p}':\n    resolution: {integrity: sha512-x}\n`)
-      .join(
-        '\n'
-      )}\nsnapshots:\n\n  'late@9.9.9':\n    resolution: {integrity: sha512-x}\n`;
-  const daysAgo = (d: number) =>
-    new Date(Date.now() - d * 86_400_000).toISOString();
+      .join('\n')}\nsnapshots:\n\n  'late@9.9.9':\n    resolution: {integrity: sha512-x}\n`;
+  const daysAgo = (d: number) => new Date(Date.now() - d * 86_400_000).toISOString();
 
   function check(head: string[], times: Record<string, string>) {
     const dir = mkdtempSync(join(tmpdir(), 'lockfile-age-'));
@@ -70,15 +86,8 @@ describe('lockfile-age.py', () => {
     writeFileSync(join(dir, 'times.json'), JSON.stringify(times));
     const p = spawnSync(
       'python3',
-      [
-        resolve(root, '.github/scripts/lockfile-age.py'),
-        join(dir, 'base.lock'),
-        join(dir, 'head.lock'),
-      ],
-      {
-        encoding: 'utf8',
-        env: { ...process.env, LOCKFILE_AGE_TIMES: join(dir, 'times.json') },
-      }
+      [resolve(root, '.github/scripts/lockfile-age.py'), join(dir, 'base.lock'), join(dir, 'head.lock')],
+      { encoding: 'utf8', env: { ...process.env, LOCKFILE_AGE_TIMES: join(dir, 'times.json') } }
     );
     return { status: p.status, out: p.stdout + p.stderr };
   }
