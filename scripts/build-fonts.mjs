@@ -10,11 +10,20 @@ import wawoff from 'wawoff2';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
-const srcDir = join(root, 'node_modules/@diagrammo/dgmo/fonts');
+// DGMO_FONTS_DIR points at another fonts/ (a sibling dgmo checkout) when the
+// installed dgmo predates a face, as the italic pair did (diagrammo/diagrammo#2679).
+const srcDir =
+  process.env.DGMO_FONTS_DIR ??
+  join(root, 'node_modules/@diagrammo/dgmo/fonts');
 const outDir = join(root, 'assets');
 mkdirSync(outDir, { recursive: true });
 
-for (const name of ['Inter-Regular', 'Inter-Bold']) {
+for (const name of [
+  'Inter-Regular',
+  'Inter-Bold',
+  'Inter-Italic',
+  'Inter-BoldItalic',
+]) {
   const ttf = readFileSync(join(srcDir, `${name}.ttf`));
   const woff2 = await wawoff.compress(ttf);
   writeFileSync(join(outDir, `${name}.woff2`), Buffer.from(woff2));
