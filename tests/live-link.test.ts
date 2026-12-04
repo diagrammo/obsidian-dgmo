@@ -216,7 +216,7 @@ describe('renderLiveLink — the outcome table', () => {
     const h = harness(store, { enabled: false });
     const r = await renderLiveLink(ID, h.container, {
       ...h.ctx,
-      fetchImpl: fetchImpl as unknown as typeof fetch,
+      fetchImpl: fetchImpl,
     });
     expect(r).toBe('disabled');
     expect(fetchImpl).not.toHaveBeenCalled();

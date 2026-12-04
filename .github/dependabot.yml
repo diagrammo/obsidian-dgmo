@@ -39,6 +39,11 @@ updates:
       # external), so these follow the obsidian package's peer pins, not npm.
       - dependency-name: '@codemirror/*'
       - dependency-name: '@lezer/*'
+      # knip 6.49+ needs oxc-parser 0.160+, whose native binary dies with
+      # SIGILL (illegal instruction) on anchor's CPU, which has no AVX2.
+      # pre-push runs check:all, which runs knip, so every push from anchor
+      # would fail (diagrammo/diagrammo#2659). package.json pins knip exactly.
+      - dependency-name: 'knip'
     groups:
       npm-minor-patch:
         applies-to: version-updates

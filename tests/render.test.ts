@@ -186,7 +186,7 @@ describe('renderDgmo palette precedence', () => {
       expect(withIt.querySelector('.dgmo--error')).toBeNull();
       expect(mapBg(withIt)).toBe(mapBg(nordDefault));
     }
-  });
+  }, 30_000); // must not hang; 8.5 s seen on a loaded anchor, past the 5 s default
 
   // dgmo serialises the map with `outerHTML`, which writes U+00A0 as `&nbsp;`.
   it('a map label holding a non-breaking space still draws', async () => {

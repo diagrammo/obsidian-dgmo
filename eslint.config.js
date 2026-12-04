@@ -15,7 +15,10 @@ export default tseslint.config(
   {
     files: ['src/**/*.ts'],
     extends: [...obsidianmd.configs.recommended].filter(
-      (c) => !c.files?.includes('package.json')
+      (c) =>
+        !c.files?.some((f) =>
+          ['package.json', 'manifest.json', 'LICENSE'].includes(f)
+        )
     ),
     languageOptions: {
       parserOptions: {
@@ -31,7 +34,10 @@ export default tseslint.config(
       'obsidianmd/ui/sentence-case': [
         'warn',
         {
-          brands: DEFAULT_BRANDS.filter((b) => b !== 'Cursor'),
+          brands: [
+            ...DEFAULT_BRANDS.filter((b) => b !== 'Cursor'),
+            'Diagrammo Diagrams',
+          ],
           ignoreWords: ['Slate'],
           ignoreRegex: ['^Ctrl/Cmd-'],
         },

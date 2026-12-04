@@ -11,7 +11,7 @@ export interface DiagramTemplate {
   source: string;
 }
 
-export const templates: DiagramTemplate[] = rawTemplates as DiagramTemplate[];
+export const templates: DiagramTemplate[] = rawTemplates;
 
 /** Sidebar order for the gallery; mirrors the desktop app's categories. */
 export const FAMILY_ORDER = [

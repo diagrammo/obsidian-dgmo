@@ -94,7 +94,7 @@ export interface LiveLinkContext {
 export function requestUrlFetch(
   timeoutMs = LIVE_LINK_TIMEOUT_MS
 ): typeof fetch {
-  return (async (input: RequestInfo | URL): Promise<Response> => {
+  return async (input: RequestInfo | URL): Promise<Response> => {
     const url = typeof input === 'string' ? input : String(input);
     const answer = requestUrl({
       url,
@@ -119,7 +119,7 @@ export function requestUrlFetch(
     } finally {
       if (timer !== undefined) window.clearTimeout(timer);
     }
-  }) as typeof fetch;
+  };
 }
 
 /** The filesystem primitives a store needs. Obsidian's adapter satisfies this. */
