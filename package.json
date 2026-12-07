@@ -29,12 +29,6 @@
     "check:security": "pnpm audit --prod",
     "prepare": "git config core.hooksPath .githooks 2>/dev/null || true"
   },
-  "pnpm": {
-    "overrides": {
-      "undici": ">=7.29.1 <8",
-      "vite": "8.0.16"
-    }
-  },
   "overrides": {
     "undici": ">=7.29.1 <8",
     "vite": "8.0.16"
