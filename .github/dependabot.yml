@@ -51,6 +51,10 @@ updates:
       # pre-push runs check:all, which runs knip, so every push from anchor
       # would fail (diagrammo/diagrammo#2659). package.json pins knip exactly.
       - dependency-name: 'knip'
+      # typescript-eslint accepts only TypeScript below 6.1, so TypeScript 7
+      # fails lint and typecheck (diagrammo/diagrammo#2761, as dgmo holds it).
+      - dependency-name: 'typescript'
+        versions: ['>=7.0.0']
     groups:
       npm-minor-patch:
         applies-to: version-updates

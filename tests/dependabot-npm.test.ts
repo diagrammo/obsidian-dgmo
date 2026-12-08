@@ -57,7 +57,7 @@ describe('pnpm overrides', () => {
   // Dependabot regenerates the lockfile with pnpm 11, which reads overrides only
   // from pnpm-workspace.yaml. One left only in package.json's `pnpm` field is
   // dropped from its lockfile, and CI's frozen install refuses the PR
-  // (diagrammo/diagrammo#2658). A package.json copy may stay for pnpm 9.
+  // (diagrammo/diagrammo#2658). A package.json copy stays for pnpm 9.
   it('keeps every package.json override in pnpm-workspace.yaml too', () => {
     const pkg = JSON.parse(read('package.json')) as {
       pnpm?: { overrides?: Record<string, string> };
@@ -80,6 +80,17 @@ describe('pnpm overrides', () => {
         })
     );
     for (const [k, v] of wanted) expect(have.get(k), k).toBe(v);
+  });
+
+  // pnpm 9, which Obsidian's release scan may run, reads overrides only from
+  // package.json's `pnpm` field; without it the frozen install fails with
+  // ERR_PNPM_LOCKFILE_CONFIG_MISMATCH (diagrammo/diagrammo#2806).
+  it('keeps a pnpm.overrides block equal to the npm overrides', () => {
+    const pkg = JSON.parse(read('package.json')) as {
+      overrides?: Record<string, string>;
+      pnpm?: { overrides?: Record<string, string> };
+    };
+    expect(pkg.pnpm?.overrides).toEqual(pkg.overrides);
   });
 });
 

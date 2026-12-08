@@ -2,11 +2,13 @@
 # runs `pnpm install --frozen-lockfile` with whatever pnpm its runner has
 # (obsidianmd/obsidian-workflows, src/deps.ts). pnpm 9 refuses a workspace file
 # with no `packages:`; pnpm >=11 no longer reads `package.json` -> `pnpm.overrides`,
-# so the lockfile's overrides stop matching and the frozen install fails. The
-# `pnpm` block in package.json is gone (#2787, pnpm 12 prep); pnpm 10.28.1 reads
-# these overrides from here. Keep them identical to the top-level `overrides` in
-# package.json (the npm fallback). CI's `frozen-install-like-obsidian-scan` job
-# checks pnpm 9-12. diagrammo/diagrammo#1079.
+# so the lockfile's overrides stop matching and the frozen install fails. pnpm 9
+# does not read the overrides below, only `package.json` -> `pnpm.overrides`;
+# removing that block broke the pnpm 9 frozen install (diagrammo/diagrammo#2806).
+# pnpm 12 warns that it ignores the block, which is harmless. Keep these identical
+# to `pnpm.overrides` and the top-level `overrides` (the npm fallback) in
+# package.json. CI's `frozen-install-like-obsidian-scan` job checks pnpm 9-12.
+# diagrammo/diagrammo#1079.
 packages:
   - '.'
 
