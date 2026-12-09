@@ -77,6 +77,13 @@
     "source": "clock Crew standups\ndirection-lr\nHavana as Port Royal Watch\nLondon as Admiralty Dock\nLisbon as Lisbon Harbor\nTokyo as Deckhand"
   },
   {
+    "id": "comparison",
+    "name": "Comparison",
+    "family": "data",
+    "description": "Options by criteria table — Harvey balls, checks, stars, numbers and short notes in each cell",
+    "source": "comparison Which ship should the crew buy\nscale harvey\ntag Refit marks arrows\n  Slow\n  Fair\n  Quick\ncriteria\n  Holds the whole crew\n  Outruns the navy\n  Guns  higher-better\n  Cost in doubloons  lower-better\n  Refit time  scale: Refit\n\nGalleon\n  Holds: full\n  Outruns: none\n  Guns: 40\n  Cost: 9,000\n  Refit: Slow\nBrigantine  highlight\n  Holds: three-quarter\n    Fifty hands, hammocks double up\n  Outruns: three-quarter\n  Guns: 16\n  Cost: 5,500\n  Refit: Quick\nSloop\n  Holds: quarter\n  Outruns: full\n  Guns: 8\n  Cost: 2,800\n  Refit: Quick"
+  },
+  {
     "id": "countdown",
     "name": "Countdown",
     "family": "life",
@@ -144,7 +151,7 @@
     "name": "Gantt",
     "family": "project",
     "description": "Project scheduling with task dependencies and milestones",
-    "source": "gantt Blackbeard's Blockade — 1718\nstart-date 1718-05-01\ntoday-marker 1718-05-15\ncritical-path\n\ntag Role as r\n  Command red\n  Crew blue\n  Captives orange\n\nera 1718-05-07 -> 1718-05-16 Blockade Active blue\nmarker 1718-05-14 Ransom Deadline red\n\n[Preparation] r: Crew\n  Provision Ship 3d progress: 100\n    -> Anchor Fleet 2d progress: 100\n      -> [Blockade].Seize Merchants\n  Scout Harbor 3d progress: 100\n    -> Position Cannons 3d progress: 100\n      -> [Blockade].Seize Merchants\n  Recruit Hands 5d progress: 100\n    -> [Blockade].Patrol Perimeter\n\n[Blockade] r: Crew\n  Seize Merchants 3d progress: 100\n    -> Demand Medicine 2d r: Command, progress: 100\n      -> Threaten Executions 2d r: Command, progress: 100\n        -> [Resolution].Receive Ransom\n    -> Hold Hostages 6d r: Captives, progress: 80\n      -> [Resolution].Release Prisoners\n  Patrol Perimeter 8d progress: 100\n    -> [Resolution].Set Sail\n\n[Resolution] r: Command\n  Receive Ransom 1d r: Captives, progress: 50\n    -> Release Prisoners 1d r: Captives\n      -> Set Sail 0d\n    -> Burn Evidence 1d r: Crew\n      -> Set Sail"
+    "source": "gantt Blackbeard's Blockade — 1718\nstart-date 1718-05-01\nnow-marker 1718-05-15\ncritical-path\n\ntag Role as r\n  Command red\n  Crew blue\n  Captives orange\n\nera 1718-05-07 -> 1718-05-16 Blockade Active blue\nmarker 1718-05-14 Ransom Deadline red\n\n[Preparation] r: Crew\n  Provision Ship 3d progress: 100\n    -> Anchor Fleet 2d progress: 100\n      -> [Blockade].Seize Merchants\n  Scout Harbor 3d progress: 100\n    -> Position Cannons 3d progress: 100\n      -> [Blockade].Seize Merchants\n  Recruit Hands 5d progress: 100\n    -> [Blockade].Patrol Perimeter\n\n[Blockade] r: Crew\n  Seize Merchants 3d progress: 100\n    -> Demand Medicine 2d r: Command, progress: 100\n      -> Threaten Executions 2d r: Command, progress: 100\n        -> [Resolution].Receive Ransom\n    -> Hold Hostages 6d r: Captives, progress: 80\n      -> [Resolution].Release Prisoners\n  Patrol Perimeter 8d progress: 100\n    -> [Resolution].Set Sail\n\n[Resolution] r: Command\n  Receive Ransom 1d r: Captives, progress: 50\n    -> Release Prisoners 1d r: Captives\n      -> Set Sail 0d\n    -> Burn Evidence 1d r: Crew\n      -> Set Sail"
   },
   {
     "id": "goal",
@@ -193,7 +200,7 @@
     "name": "Line",
     "family": "data",
     "description": "Trends over time, one or more series",
-    "source": "line Plunder by Crew Over the Voyage\nseries\n  Cutlass Crew blue\n  Powder Monkeys green\n  Rigging Rats orange\nx-axis Port\ny-axis Doubloons (000s)\n\nmarker y 8 Captain's Quota\nera Nassau -> Port Royal Shakedown Run teal\nera Port Royal -> Havana Golden Haul orange\n\nNassau      4.4 2.8 1.6\nTortuga     6.5 3.2 2.0\nPort Royal  9.1 3.9 2.5\nHavana     10.3 5.0 3.4\nKingston   12.6 5.9 3.9"
+    "source": "line Plunder by Crew Over the Voyage\nseries\n  Cutlass Crew blue\n  Powder Monkeys green\n  Rigging Rats orange\nx-axis Port\ny-axis Doubloons (000s)\nno-extremes\n\nmarker y 8 Captain's Quota\n\nNassau      4.4 2.8 1.6\nTortuga     6.5 3.2 2.0\nHavana      9.1 3.9 2.5\n  note \"Cutlass Crew\" Quota met\n  projected Estimate\nKingston   10.3 5.0 3.4\nBimini     12.6 5.9 3.9"
   },
   {
     "id": "map",
@@ -206,7 +213,7 @@
     "id": "mindmap",
     "name": "Mind Map",
     "family": "business",
-    "description": "Radial hierarchy of ideas branching from a central topic",
+    "description": "Hierarchy of ideas branching from a central topic",
     "source": "mindmap A Pirate's Preferred Booty\n\ntag Worth as w\n  Priceless red\n  Prized orange\n  Trifling green\n\ntag Hold as h\n  Treasury blue\n  Galley teal\n  Armory purple\n  Cargo yellow\n\nTreasure w: Priceless, h: Treasury\n  Gold collapsed\n    Doubloons description: \"Spanish-minted, coin of the realm\"\n    Ingots\n    Rings\n  Gems\n    Rubies w: Priceless\n    Emeralds\n    Pearls\n      Black Pearls w: Priceless\n  Pieces of Eight\nSpirits w: Prized, h: Galley\n  Rum w: Prized\n    Dark Rum\n    Spiced Rum\n    Grog description: \"Watered rum, the crew's daily ration\"\n  Whiskey\n  Wine w: Prized, collapsed\n    Port\n    Madeira\nShips w: Priceless, collapsed\n  Galleons description: Fat treasure haulers\n  Sloops\n  Frigates\nArmaments w: Prized, h: Armory, collapsed\n  Cannons w: Priceless\n    Powder w: Prized\n    Shot\n  Cutlasses\n  Muskets\nDry Goods w: Trifling, h: Cargo\n  Spices w: Prized, collapsed\n    Nutmeg\n    Pepper\n    Cloves\n  Silk\n  Salt Cod\n  Tobacco"
   },
   {
@@ -382,7 +389,7 @@
     "name": "Whiteboard",
     "family": "freeform",
     "description": "Free-form drawing — ink, simple shapes, text and images",
-    "source": "whiteboard Pirate web shop brainstorm\ntag Meaning\n  Pages blue\n  Money green\n  Cargo orange\n  Trouble red\nrectangle Home at: 300 20, size: 160 70, color: blue, fill: solid\nrectangle Cutlass catalog at: 40 160, size: 170 70, color: blue\nrectangle Ship models at: 300 160, size: 170 70, color: blue\nrectangle Parrot supplies at: 560 160, size: 170 70, color: red, style: dashed\ndatabase Orders at: 300 310, size: 160 100, color: green\nellipse Doubloons at: 560 320, size: 160 80, color: green\nfile Price list at: 40 320, size: 130 100, color: red\narrow from: 380 55, to: 125 195, color: blue, bend: 25\narrow from: 380 55, to: 385 195, color: blue\narrow from: 380 55, to: 650 195, color: blue, bend: -25\narrow buy from: 385 195, to: 380 360, color: green\narrow pay from: 380 360, to: 640 360, color: green\nline from: 105 370, to: 380 360, color: blue, style: dashed, bend: 30\nline from: 850 60, to: 440 55, color: orange, style: dashed, bend: -30\nnote Free shipping to every port at: 800 20\nnote Price list is stale at: 40 450, size: 170 70\ntext crew gets a cut at: 590 448, color: orange\nink green 3 AcYIlgUUDAsEDAsEEAkEDgkDEgcDEAcAKAsGFAMEFgEAKgEFIgIAJgoBIAwCDgYCEgwEFhIEDA4CBgwABgwDBAwAAhABAAwEAQ4GAxAEBQoCCRAADRIBCwoEDwwEEQoAFQwBGQgAFQgBFwQAGQIBFQACHQEBHwMBDwMAEQcBFQkAEQkACQkBDQ0BCxEBBQ0CAw0AAREABBMFBA0DCA8ACg8FDg8BEAsAFA0GEgcAFgcCGAcT\nink orange 3 AYoE3AMYESgEAQIF\nink orange 3 AZYE8AMYBQAIFQQCEQIV\nink orange 3 AZAEhAQUDw8ODw8NAAIH\nink orange 3 AYgJxAcWKgEWUAIEJgADWgUHLgENDgEJ"
+    "source": "whiteboard Pirate web shop brainstorm\ntag Meaning as m\n  Pages blue\n  Money green\n  Cargo orange\n  Trouble red\nrectangle Home at: 300 20, size: 160 70, m: Pages, fill: solid\nrectangle Cutlass catalog at: 40 160, size: 170 70, m: Pages\nrectangle Ship models at: 300 160, size: 170 70, m: Pages\nrectangle Parrot supplies at: 560 160, size: 170 70, m: Trouble, style: dashed\ndatabase Orders at: 300 310, size: 160 100, m: Money\nellipse Doubloons at: 560 320, size: 160 80, m: Money\nfile Price list at: 40 320, size: 130 100, m: Trouble\narrow from: 380 55, to: 125 195, m: Pages, bend: 25\narrow from: 380 55, to: 385 195, m: Pages\narrow from: 380 55, to: 650 195, m: Pages, bend: -25\narrow buy from: 385 195, to: 380 360, m: Money\narrow pay from: 380 360, to: 640 360, m: Money\nline from: 105 370, to: 380 360, m: Pages, style: dashed, bend: 30\nline from: 850 60, to: 440 55, m: Cargo, style: dashed, bend: -30\nnote Free shipping to every port at: 800 20\nnote Price list is stale at: 40 450, size: 170 70\ntext crew gets a cut at: 590 448, m: Cargo\nink green 3 AcYIlgUUDAsEDAsEEAkEDgkDEgcDEAcAKAsGFAMEFgEAKgEFIgIAJgoBIAwCDgYCEgwEFhIEDA4CBgwABgwDBAwAAhABAAwEAQ4GAxAEBQoCCRAADRIBCwoEDwwEEQoAFQwBGQgAFQgBFwQAGQIBFQACHQEBHwMBDwMAEQcBFQkAEQkACQkBDQ0BCxEBBQ0CAw0AAREABBMFBA0DCA8ACg8FDg8BEAsAFA0GEgcAFgcCGAcT\nink orange 3 AYoE3AMYESgEAQIF\nink orange 3 AZYE8AMYBQAIFQQCEQIV\nink orange 3 AZAEhAQUDw8ODw8NAAIH\nink orange 3 AYgJxAcWKgEWUAIEJgADWgUHLgENDgEJ"
   },
   {
     "id": "wireframe",

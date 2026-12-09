@@ -440,6 +440,43 @@ Harbour Bribes -40
 Autumn Voyage total
 ```
 
+### Comparison
+
+```dgmo
+comparison Which ship should the crew buy
+scale harvey
+tag Refit marks arrows
+  Slow
+  Fair
+  Quick
+criteria
+  Holds the whole crew
+  Outruns the navy
+  Guns  higher-better
+  Cost in doubloons  lower-better
+  Refit time  scale: Refit
+
+Galleon
+  Holds: full
+  Outruns: none
+  Guns: 40
+  Cost: 9,000
+  Refit: Slow
+Brigantine  highlight
+  Holds: three-quarter
+    Fifty hands, hammocks double up
+  Outruns: three-quarter
+  Guns: 16
+  Cost: 5,500
+  Refit: Quick
+Sloop
+  Holds: quarter
+  Outruns: full
+  Guns: 8
+  Cost: 2,800
+  Refit: Quick
+```
+
 ### Dot
 
 ```dgmo
@@ -476,16 +513,17 @@ series
   Rigging Rats orange
 x-axis Port
 y-axis Doubloons (000s)
+no-extremes
 
 marker y 8 Captain's Quota
-era Nassau -> Port Royal Shakedown Run teal
-era Port Royal -> Havana Golden Haul orange
 
 Nassau      4.4 2.8 1.6
 Tortuga     6.5 3.2 2.0
-Port Royal  9.1 3.9 2.5
-Havana     10.3 5.0 3.4
-Kingston   12.6 5.9 3.9
+Havana      9.1 3.9 2.5
+  note "Cutlass Crew" Quota met
+  projected Estimate
+Kingston   10.3 5.0 3.4
+Bimini     12.6 5.9 3.9
 ```
 
 ### Pie Chart
