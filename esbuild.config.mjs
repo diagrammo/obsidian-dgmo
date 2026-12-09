@@ -4,8 +4,11 @@ import { fileURLToPath } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const isWatch = process.argv.includes('--watch');
-// Obsidian Sync Standard's per-file limit (https://obsidian.md/help/sync/plans).
-const MAX_MAIN_JS_BYTES = 5_000_000;
+// Obsidian Sync Standard refuses files of 5 MB or more
+// (https://obsidian.md/help/sync/plans). The gate sits 0.2 MB below that, so
+// growth fails CI before it reaches a user's Sync (#2849).
+const SYNC_LIMIT_BYTES = 5_000_000;
+const MAX_MAIN_JS_BYTES = 4_800_000;
 
 /** @type {import('esbuild').BuildOptions} */
 const config = {
@@ -60,7 +63,7 @@ if (isWatch) {
   const size = statSync(`${__dirname}/main.js`).size;
   if (size >= MAX_MAIN_JS_BYTES) {
     console.error(
-      `main.js is ${(size / 1e6).toFixed(2)} MB; Obsidian Sync Standard refuses files of 5 MB or more (MAX_MAIN_JS_BYTES).`
+      `main.js is ${(size / 1e6).toFixed(2)} MB, over the ${MAX_MAIN_JS_BYTES / 1e6} MB gate (MAX_MAIN_JS_BYTES). Obsidian Sync Standard refuses files of ${SYNC_LIMIT_BYTES / 1e6} MB or more.`
     );
     process.exit(1);
   }

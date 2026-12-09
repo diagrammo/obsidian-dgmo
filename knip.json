@@ -2,7 +2,7 @@
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "entry": ["src/main.ts"],
   "project": ["src/**/*.ts"],
-  "ignoreDependencies": ["wawoff2"],
+  "ignoreDependencies": ["subset-font"],
   "ignoreExportsUsedInFile": true,
   "rules": {
     "duplicates": "off",

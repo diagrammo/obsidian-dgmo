@@ -8,9 +8,10 @@ import {
   renderMapForExport,
   resolveMap,
 } from '@diagrammo/dgmo/advanced';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
+import type { MapData } from '@diagrammo/dgmo/advanced';
 
-import { mapData } from '../src/render/map-data';
+import { loadMapData } from '../src/render/map-data';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const fixture = readFileSync(
@@ -24,6 +25,15 @@ const fixture = readFileSync(
 // now bundles the geo data and renders via the DI pipeline — these tests guard
 // that the data is bundled and the DI render produces a real SVG.
 describe('map rendering (Obsidian DI pipeline)', () => {
+  let mapData: MapData;
+  beforeAll(async () => {
+    mapData = await loadMapData();
+  });
+
+  it('inflates the packed data once and reuses it', async () => {
+    expect(await loadMapData()).toBe(mapData);
+  });
+
   it('bundles every map asset resolveMap requires', () => {
     for (const key of [
       'worldCoarse',

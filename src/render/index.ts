@@ -19,7 +19,7 @@ import {
 } from '@diagrammo/dgmo/advanced';
 
 const DOCS_BASE = 'https://diagrammo.app/docs';
-import { mapData } from './map-data';
+import { loadMapData } from './map-data';
 import { enableBlockEditing, type FlushFn } from '../ui/edit';
 import { bindCollapseToggles, type CollapseSaveFn } from './collapse';
 import { liveLinkId, renderLiveLink, type LiveLinkStore } from './live-link';
@@ -764,7 +764,7 @@ async function buildMapSvg(
     result = await render(source, {
       theme: isDark ? 'dark' : 'light',
       palette: resolvePalette(paletteId),
-      mapData,
+      mapData: await loadMapData(),
     });
   } catch (err) {
     return { error: err instanceof Error ? err.message : String(err) };

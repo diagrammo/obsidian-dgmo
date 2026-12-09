@@ -5,37 +5,37 @@
 // the plugin). So we inject them by dependency injection instead, as
 // `render()`'s `mapData` option.
 //
-// Imported from ./vendor/map-data, which scripts/copy-map-data.mjs populates
-// from the installed @diagrammo/dgmo package before typecheck/build (see that
-// script for why we copy rather than import the package subpath directly).
-// esbuild's default JSON loader inlines the content at build time, so the
-// published main.js is self-contained — no runtime file lookup, no extra
-// release assets.
+// The data ships gzipped as one base64 string (vendor/map-data.gz.ts, written
+// by scripts/copy-map-data.mjs), ~0.5 MB smaller than inlined JSON, which keeps
+// main.js under Obsidian Sync's 5 MB file limit (#2849). It is inflated on the
+// first map render, never at plugin load, and kept for the session.
 import type { MapData } from '@diagrammo/dgmo/advanced';
 
-import airports from '../../vendor/map-data/airports.json';
-import gazetteer from '../../vendor/map-data/gazetteer.json';
-import lakes from '../../vendor/map-data/lakes.json';
-import mountainRanges from '../../vendor/map-data/mountain-ranges.json';
-import naLakes from '../../vendor/map-data/na-lakes.json';
-import naLand from '../../vendor/map-data/na-land.json';
-import rivers from '../../vendor/map-data/rivers.json';
-import usStates from '../../vendor/map-data/us-states.json';
-import waterBodies from '../../vendor/map-data/water-bodies.json';
-import worldCoarse from '../../vendor/map-data/world-coarse.json';
-import worldDetail from '../../vendor/map-data/world-detail.json';
+import packed from '../../vendor/map-data.gz';
+
+let pending: Promise<MapData> | null = null;
 
 /** The assets dgmo's map renderer consumes (DI, as `render()`'s `mapData`). */
-export const mapData: MapData = {
-  worldCoarse,
-  worldDetail,
-  usStates,
-  lakes,
-  rivers,
-  mountainRanges,
-  naLand,
-  naLakes,
-  waterBodies,
-  gazetteer,
-  airports,
-} as unknown as MapData;
+export function loadMapData(): Promise<MapData> {
+  pending ??= inflate(packed).then((json) => JSON.parse(json) as MapData);
+  return pending;
+}
+
+async function inflate(base64: string): Promise<string> {
+  const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
+  const stream = new ReadableStream<BufferSource>({
+    start(controller) {
+      controller.enqueue(bytes);
+      controller.close();
+    },
+  }).pipeThrough(new DecompressionStream('gzip'));
+  const reader = stream.getReader();
+  const decoder = new TextDecoder();
+  let text = '';
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    text += decoder.decode(value, { stream: true });
+  }
+  return text + decoder.decode();
+}
