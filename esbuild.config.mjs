@@ -4,6 +4,8 @@ import { fileURLToPath } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const isWatch = process.argv.includes('--watch');
+// Obsidian Sync Standard's per-file limit (https://obsidian.md/help/sync/plans).
+const MAX_MAIN_JS_BYTES = 5_000_000;
 
 /** @type {import('esbuild').BuildOptions} */
 const config = {
@@ -30,15 +32,12 @@ const config = {
   format: 'cjs',
   target: 'es2020',
   platform: 'browser',
-  // Squeeze the release bundle under 5 MB. Above that, Obsidian Sync's Standard
-  // plan refuses to sync the file, so a paying user cannot get the plugin onto
-  // their other devices — the bundle was 5.3 MB and the store flags it.
-  // Whitespace and syntax only: identifiers keep their real names, so the
-  // shipped file stays readable and this is nowhere near the "no obfuscated
-  // code" line in Obsidian's developer policy. 5.30 MB → 4.00 MB.
-  // Not in watch mode, where the inline sourcemap is the point.
-  minifyWhitespace: !isWatch,
-  minifySyntax: !isWatch,
+  // Keep the release bundle under 5 MB. At 5 MB and above, Obsidian Sync's
+  // Standard plan refuses the file, so a paying user cannot get the plugin onto
+  // their other devices. Full minification, as Obsidian's own sample plugin
+  // does in production (`minify: prod`). Not in watch mode, where the inline
+  // sourcemap is the point. 6.17 MB → 4.73 MB on 2026-12-09 (#2848).
+  minify: !isWatch,
   sourcemap: isWatch ? 'inline' : false,
   logLevel: 'info',
   treeShaking: true,
@@ -55,4 +54,14 @@ if (isWatch) {
   console.log('Watching for changes...');
 } else {
   await esbuild.build(config);
+  // Fail the build — and with it CI and release.yml — on a bundle Sync
+  // Standard would refuse. Four releases shipped over before this (#2848).
+  const { statSync } = await import('fs');
+  const size = statSync(`${__dirname}/main.js`).size;
+  if (size >= MAX_MAIN_JS_BYTES) {
+    console.error(
+      `main.js is ${(size / 1e6).toFixed(2)} MB; Obsidian Sync Standard refuses files of 5 MB or more (MAX_MAIN_JS_BYTES).`,
+    );
+    process.exit(1);
+  }
 }
