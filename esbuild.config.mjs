@@ -60,7 +60,7 @@ if (isWatch) {
   const size = statSync(`${__dirname}/main.js`).size;
   if (size >= MAX_MAIN_JS_BYTES) {
     console.error(
-      `main.js is ${(size / 1e6).toFixed(2)} MB; Obsidian Sync Standard refuses files of 5 MB or more (MAX_MAIN_JS_BYTES).`,
+      `main.js is ${(size / 1e6).toFixed(2)} MB; Obsidian Sync Standard refuses files of 5 MB or more (MAX_MAIN_JS_BYTES).`
     );
     process.exit(1);
   }
