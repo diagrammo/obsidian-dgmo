@@ -1,6 +1,6 @@
 {
   "name": "dgmo",
-  "version": "1.38.26",
+  "version": "1.38.27",
   "description": "Render Diagrammo diagrams inline in Obsidian notes",
   "license": "MIT",
   "author": "Diagrammo LLC",
@@ -40,7 +40,7 @@
     }
   },
   "dependencies": {
-    "@diagrammo/dgmo": ">=0.104.0 <1"
+    "@diagrammo/dgmo": ">=0.105.0 <1"
   },
   "devDependencies": {
     "@codemirror/commands": "^6.10.4",

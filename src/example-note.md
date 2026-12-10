@@ -455,6 +455,7 @@ criteria
   Guns  higher-better
   Cost in doubloons  lower-better
   Refit time  scale: Refit
+  Best for
 
 Galleon
   Holds: full
@@ -462,6 +463,7 @@ Galleon
   Guns: 40
   Cost: 9,000
   Refit: Slow
+  Best: Long hauls
 Brigantine  highlight
   Holds: three-quarter
     Fifty hands, hammocks double up
@@ -469,12 +471,14 @@ Brigantine  highlight
   Guns: 16
   Cost: 5,500
   Refit: Quick
+  Best: Raids
 Sloop
   Holds: quarter
   Outruns: full
   Guns: 8
   Cost: 2,800
   Refit: Quick
+  Best: Scouting
 ```
 
 ### Dot

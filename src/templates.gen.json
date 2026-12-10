@@ -81,7 +81,7 @@
     "name": "Comparison",
     "family": "data",
     "description": "Options by criteria table — Harvey balls, checks, stars, numbers and short notes in each cell",
-    "source": "comparison Which ship should the crew buy\nscale harvey\ntag Refit marks arrows\n  Slow\n  Fair\n  Quick\ncriteria\n  Holds the whole crew\n  Outruns the navy\n  Guns  higher-better\n  Cost in doubloons  lower-better\n  Refit time  scale: Refit\n\nGalleon\n  Holds: full\n  Outruns: none\n  Guns: 40\n  Cost: 9,000\n  Refit: Slow\nBrigantine  highlight\n  Holds: three-quarter\n    Fifty hands, hammocks double up\n  Outruns: three-quarter\n  Guns: 16\n  Cost: 5,500\n  Refit: Quick\nSloop\n  Holds: quarter\n  Outruns: full\n  Guns: 8\n  Cost: 2,800\n  Refit: Quick"
+    "source": "comparison Which ship should the crew buy\nscale harvey\ntag Refit marks arrows\n  Slow\n  Fair\n  Quick\ncriteria\n  Holds the whole crew\n  Outruns the navy\n  Guns  higher-better\n  Cost in doubloons  lower-better\n  Refit time  scale: Refit\n  Best for\n\nGalleon\n  Holds: full\n  Outruns: none\n  Guns: 40\n  Cost: 9,000\n  Refit: Slow\n  Best: Long hauls\nBrigantine  highlight\n  Holds: three-quarter\n    Fifty hands, hammocks double up\n  Outruns: three-quarter\n  Guns: 16\n  Cost: 5,500\n  Refit: Quick\n  Best: Raids\nSloop\n  Holds: quarter\n  Outruns: full\n  Guns: 8\n  Cost: 2,800\n  Refit: Quick\n  Best: Scouting"
   },
   {
     "id": "countdown",
