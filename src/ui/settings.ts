@@ -130,7 +130,7 @@ function controlSpecs(): ControlSpec[] {
       key: 'followLiveLinks',
       heading: 'Live links',
       name: 'Keep live links up to date',
-      desc: 'A live link points at a diagram someone published, so you see their current version rather than a copy. Opening a note that holds one contacts api.diagrammo.app to fetch it. Turn this off and live links show a card naming the diagram instead. Nothing about you is sent, and nothing is counted.',
+      desc: 'A live link always draws the current version of a diagram someone shows on the web, rather than a copy. Opening a note that holds one contacts api.diagrammo.app to fetch it. Turn this off and live links show a card naming the diagram instead. Nothing about you is sent, and nothing is counted.',
       control: {
         type: 'toggle',
         key: 'followLiveLinks',

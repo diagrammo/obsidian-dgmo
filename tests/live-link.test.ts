@@ -206,7 +206,7 @@ describe('renderLiveLink — the outcome table', () => {
     });
     expect(r).toBe('tombstone');
     expect(h.drawn[h.drawn.length - 1]).toBe('<card>');
-    expect(h.container.textContent).toContain('unshared by its author');
+    expect(h.container.textContent).toContain('no longer shown on the web');
     expect(store.map[ID]).toBeUndefined();
   });
 

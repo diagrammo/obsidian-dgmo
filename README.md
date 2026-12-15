@@ -133,7 +133,7 @@ The one exception is the [live links](#-live-links--a-diagram-somebody-else-keep
 - Only the diagram's public id is sent. It is a plain `GET` and there is no request body.
 - **Nothing about you is sent, and nothing is counted.** No analytics, no telemetry, no identifiers — this plugin reports nothing anywhere, ever.
 - A request happens only for notes that contain a live link, and only when such a note is opened. A vault with no live links makes no requests at all.
-- Only diagrams their author has published are reachable this way; private diagrams cannot be pointed at.
+- Only diagrams their author shows on the web are reachable this way; private diagrams cannot be pointed at.
 - The last copy is kept in this plugin's own folder so the diagram still draws offline. Nothing is written into your vault.
 
 Turn it off with **Settings > Diagrammo Diagrams > Live links > Keep live links up to date**. With it off, the plugin makes no network requests whatsoever.

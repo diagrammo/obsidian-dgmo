@@ -326,7 +326,7 @@ export async function renderLiveLink(
     await ctx.drawCard();
     appendNote(
       container,
-      'This diagram was unshared by its author. Ask them to publish it again, or delete the live link.'
+      'This diagram is no longer shown on the web — its author stopped showing it. Ask them to show it again, or delete the live-link fence.'
     );
     return 'tombstone';
   }
