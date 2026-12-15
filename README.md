@@ -101,7 +101,7 @@ None of them claim a hotkey — assign your own under Settings → Hotkeys.
 
 ## Author in the Diagrammo app
 
-This plugin renders the exact same DGMO that powers the **[Diagrammo desktop app](https://diagrammo.app/app)** (native macOS, offline, auto-updating) and the **[online editor](https://online.diagrammo.app)** (any browser, nothing to install). When you want a heavier authoring session, open a diagram there for **live preview, autocomplete, optional vim keybindings, every palette in light, dark and transparent, and one-click PNG/SVG export plus shareable links** — then paste the text straight back into your note. Same language, same palettes, everywhere. There's even an [MCP server](https://diagrammo.app/ai) so AI assistants can draft diagrams for you.
+This plugin renders the exact same DGMO that powers the **[Diagrammo desktop app](https://diagrammo.app/app)** (native macOS, offline, auto-updating) and the **[online editor](https://online.diagrammo.app)** (any browser, nothing to install). When you want a heavier authoring session, open a diagram there for **live preview, autocomplete, optional vim keybindings, every palette in light, dark and transparent, and one-click PNG/SVG export plus Snapshot links** — then paste the text straight back into your note. Same language, same palettes, everywhere. There's even an [MCP server](https://diagrammo.app/ai) so AI assistants can draft diagrams for you.
 
 ## Example note
 
