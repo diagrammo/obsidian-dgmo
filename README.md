@@ -56,7 +56,7 @@ A **live link** is a diagram somebody shows on the web from the [Diagrammo app](
 **Get the link in the app** ([see where in the app](https://diagrammo.app/docs/live-links/#getting-the-link)) — either route copies it to your clipboard:
 
 - Open the diagram and press **Share** on the left rail (or **⌘E** / **Ctrl+E**), then **Show on the web** → **Show**.
-- Or right-click the diagram in the file list and choose **Show and copy link**.
+- Or right-click the diagram in the file list and choose **Show on the web and copy link**.
 
 To copy it again later, open the diagram and press the lit amber globe on the left rail.
 
