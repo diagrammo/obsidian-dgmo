@@ -14,7 +14,7 @@ packages:
 
 overrides:
   undici: '>=7.29.1 <8'
-  vite: '8.0.16'
+  vite: '8.1.7'
 
 # pnpm >=11 makes an unreviewed dependency build script a hard install error
 # (strictDepBuilds). esbuild's postinstall only re-checks its platform binary,
