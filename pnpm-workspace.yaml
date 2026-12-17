@@ -13,6 +13,7 @@ packages:
   - '.'
 
 overrides:
+  eslint-plugin-n: '^17.24.0'
   undici: '>=7.29.1 <8'
   vite: '8.1.7'
 

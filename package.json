@@ -30,11 +30,13 @@
     "prepare": "git config core.hooksPath .githooks 2>/dev/null || true"
   },
   "overrides": {
+    "eslint-plugin-n": "^17.24.0",
     "undici": ">=7.29.1 <8",
     "vite": "8.1.7"
   },
   "pnpm": {
     "overrides": {
+      "eslint-plugin-n": "^17.24.0",
       "undici": ">=7.29.1 <8",
       "vite": "8.1.7"
     }
