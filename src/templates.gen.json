@@ -81,7 +81,7 @@
     "name": "Comparison",
     "family": "data",
     "description": "Options by criteria table — Harvey balls, checks, stars, numbers and short notes in each cell",
-    "source": "comparison Which ship should the crew buy\nscale harvey\ntag Refit marks arrows\n  Slow\n  Fair\n  Quick\ncriteria\n  Holds the whole crew\n  Outruns the navy\n  Guns  higher-better\n  Cost in doubloons  lower-better\n  Refit time  scale: Refit\n  Best for\n\nGalleon\n  Holds: full\n  Outruns: none\n  Guns: 40\n  Cost: 9,000\n  Refit: Slow\n  Best: Long hauls\nBrigantine  highlight\n  Holds: three-quarter\n    Fifty hands, hammocks double up\n  Outruns: three-quarter\n  Guns: 16\n  Cost: 5,500\n  Refit: Quick\n  Best: Raids\nSloop\n  Holds: quarter\n  Outruns: full\n  Guns: 8\n  Cost: 2,800\n  Refit: Quick\n  Best: Scouting"
+    "source": "comparison Which ship should the crew buy\nscale harvey\ntag Refit marks arrows\n  Slow\n  Fair\n  Quick\ncriteria\n  Holds the whole crew\n  Outruns the navy\n  Guns  higher-better\n  Cost in doubloons  lower-better\n  Refit time  scale: Refit\n  Best for\n\nGalleon\n  Holds: full\n  Outruns: none\n  Guns: 40\n  Cost: 9,000\n  Refit: Slow\n  Best: Long hauls\nBrigantine\n  highlight\n  Holds: three-quarter\n    Fifty hands, hammocks double up\n  Outruns: three-quarter\n  Guns: 16\n  Cost: 5,500\n  Refit: Quick\n  Best: Raids\nSloop\n  Holds: quarter\n  Outruns: full\n  Guns: 8\n  Cost: 2,800\n  Refit: Quick\n  Best: Scouting"
   },
   {
     "id": "countdown",
@@ -137,7 +137,7 @@
     "name": "Function Plot",
     "family": "data",
     "description": "Mathematical expressions",
-    "source": "function Roll After a Broadside: Galleon vs Sloop\n\nx-axis Seconds after broadside 0..12\ny-axis Roll (degrees)\nfill\n\n// The heavy galleon rolls slow and deep; the sloop snaps back quick but rings longer.\nGalleon blue: 30*exp(-0.25*x)*sin(1.5*x)\nSloop orange: 18*exp(-0.15*x)*sin(3*x)\nCalm sea green: 0"
+    "source": "function Roll After a Broadside: Galleon vs Sloop\n\nx-axis Seconds after broadside 0..12\ny-axis Roll (degrees)\nfill\n\n// Galleon: slow\n// Sloop: quick\nGalleon blue: 30*exp(-0.25*x)*sin(1.5*x)\nSloop orange: 18*exp(-0.15*x)*sin(3*x)\nCalm sea green: 0"
   },
   {
     "id": "funnel",
@@ -165,7 +165,7 @@
     "name": "Heatmap",
     "family": "data",
     "description": "Matrix intensity visualization",
-    "source": "heatmap Pirate Activity by Sea Region\ncolumns Jan, Feb, Mar, Apr, May, Jun\n\n// label value1, value2, ...\nCaribbean       5 4 5 3 4 5\nAtlantic        2 3 2 4 3 2\nMediterranean   3 2 1 2 3 4\nIndian Ocean    4 5 4 5 4 3\nSouth China Sea 1 2 3 2 1 2\nWest Africa     3 3 4 3 5 4"
+    "source": "heatmap Pirate Activity by Sea Region\ncolumns Jan, Feb, Mar, Apr, May, Jun\n\n// name, then values\nCaribbean       5 4 5 3 4 5\nAtlantic        2 3 2 4 3 2\nMediterranean   3 2 1 2 3 4\nIndian Ocean    4 5 4 5 4 3\nSouth China Sea 1 2 3 2 1 2\nWest Africa     3 3 4 3 5 4"
   },
   {
     "id": "histogram",
@@ -257,6 +257,13 @@
     "family": "business",
     "description": "Stacked hierarchy of layers with descriptions (Maslow, DIKW)",
     "source": "pyramid Pirate Crew Hierarchy\n\nCaptain purple\n  Final word on heading and plunder,\n  keeper of the ship's charter.\n\nQuartermaster blue\n  Second-in-command, arbitrates\n  disputes, divvies the booty.\n\nBoatswain & Gunner green\n  Keep the rigging tight and\n  the cannons ready.\n\nAble Seamen yellow\n  Haul lines, swab decks,\n  and stand watch.\n\nPowder Monkeys orange\n  Ferry shot and charges to the guns\n  during a broadside."
+  },
+  {
+    "id": "qr",
+    "name": "QR Code",
+    "family": "life",
+    "description": "QR code card to scan or print: a link, Wi-Fi network, contact, calendar event, place or raw text",
+    "source": "qr Guest Wi-Fi\nsubtitle Welcome aboard the Black Pearl\nwifi\n  network: Black Pearl Guest\n  password: kraken;tide42\nfootnote Point your phone camera at the code"
   },
   {
     "id": "quadrant",

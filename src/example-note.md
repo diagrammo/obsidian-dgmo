@@ -143,7 +143,8 @@ arc Who Sailed With Whom
 layout chord
 order group
 
-// Grouped by how each captain's story ended. Weight = voyages sailed together.
+// By captain's fate
+// Weight = voyages
 [Pardoned] green
   Hornigold -> Jennings 6
   Hornigold -> Burgess  4
@@ -193,7 +194,8 @@ x-axis Seconds after broadside 0..12
 y-axis Roll (degrees)
 fill
 
-// The heavy galleon rolls slow and deep; the sloop snaps back quick but rings longer.
+// Galleon: slow
+// Sloop: quick
 Galleon blue: 30*exp(-0.25*x)*sin(1.5*x)
 Sloop orange: 18*exp(-0.15*x)*sin(3*x)
 Calm sea green: 0
@@ -217,7 +219,7 @@ Veteran Buccaneers red   50
 heatmap Pirate Activity by Sea Region
 columns Jan, Feb, Mar, Apr, May, Jun
 
-// label value1, value2, ...
+// name, then values
 Caribbean       5 4 5 3 4 5
 Atlantic        2 3 2 4 3 2
 Mediterranean   3 2 1 2 3 4
@@ -464,7 +466,8 @@ Galleon
   Cost: 9,000
   Refit: Slow
   Best: Long hauls
-Brigantine  highlight
+Brigantine
+  highlight
   Holds: three-quarter
     Fifty hands, hammocks double up
   Outruns: three-quarter
@@ -1891,7 +1894,9 @@ Dry Goods w: Trifling, h: Cargo
 ```dgmo
 mindmap The Navigator's Reckoning
 
-// `$…$` turns into plain text math: ^ raises, _ lowers, \times and \alpha are symbols.
+// `$…$` is math
+// ^ up, _ down
+// \times → ×
 Dead Reckoning
   description: Where we are, from where we were — $d = v \times t$
   Speed $v$ in knots
@@ -2207,7 +2212,7 @@ link**. The three fences below are three spellings of the same pointer.
 live-link dgm_01M3PG3DQ6S89W7ZFM5Z06J1CD
 ```
 
-### A pasted share link
+### A pasted live link
 
 The link the app copied for you, on a line of its own:
 

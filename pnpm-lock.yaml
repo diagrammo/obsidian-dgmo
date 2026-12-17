@@ -14,8 +14,8 @@ importers:
   .:
     dependencies:
       '@diagrammo/dgmo':
-        specifier: '>=0.105.0 <1'
-        version: 0.105.0(@codemirror/language@6.12.4)(@codemirror/state@6.7.6)(@lezer/common@1.5.2)(@lezer/highlight@1.2.3)(@lezer/lr@1.4.10)
+        specifier: '>=0.106.0 <1'
+        version: 0.106.0(@codemirror/language@6.12.4)(@codemirror/state@6.7.6)(@lezer/common@1.5.2)(@lezer/highlight@1.2.3)(@lezer/lr@1.4.10)
     devDependencies:
       '@codemirror/commands':
         specifier: ^6.10.4
@@ -107,14 +107,14 @@ packages:
   '@codemirror/view@6.43.13':
     resolution: {integrity: sha512-sihaFrUzAsYBQsL9J2t69y8nfMQGwcYmggAZsk+kjPbjYZMyuf2hU8tUNTZ+P+isb6XRr8JE22TZlJxBoVdH1A==}
 
-  '@dagrejs/dagre@3.1.1':
-    resolution: {integrity: sha512-zroZB1dFOFiGgv4Xcrn1DckB1o4aOikPqD2NDQPV0WM//CXGcS6xiD0rNkqHmw6FEg4tabt4nxPLwgCWT+Vb2A==}
+  '@dagrejs/dagre@3.1.4':
+    resolution: {integrity: sha512-tW3fsvXxSteGpBHgT/hqPxBxTibPw409mH97S6LzXe+ddak2/RtPtYkYPo5gfvzBtnjxrZnoh8ft62zA3LDAZQ==}
 
-  '@dagrejs/graphlib@4.0.5':
-    resolution: {integrity: sha512-7xrBTqIts3o+PMUZX97wSc+7TUbW+/rULzGNCTP6yooNVDXbzw4Wutg/H/xOutTB/c/k0YqOAavgPh4/Zk9PFA==}
+  '@dagrejs/graphlib@4.0.8':
+    resolution: {integrity: sha512-B3G85dH8UebW+r2leKKmYp+YwzJnjCqT1eqDq04BtAbRa5ULgCQuVfsqEQsw+s4dvC01QEw9PE2QX1g7KWDATQ==}
 
-  '@diagrammo/dgmo@0.105.0':
-    resolution: {integrity: sha512-PUiDsuz7hqDt72ecRNd0RwEVpAY9ygwGxWaoHkY0z8+WGfjK1em2RU3ZyBlX+KMA3S1C5QDRvvRFpfixk80AGg==}
+  '@diagrammo/dgmo@0.106.0':
+    resolution: {integrity: sha512-eZ8Fcc4xipBLktzQb1jZDCUFKNfS4r/DQz6I8x3zGtF2McPp2JCVoh+GSUYCqQIrXdlBBR8Y9lJkiK41mQnwxg==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     peerDependencies:
       '@codemirror/language': ^6.12.3
@@ -2193,6 +2193,9 @@ packages:
     resolution: {integrity: sha512-i3Q7zyqV+qOwVSWUtILr0mXTQt0oUevFobbyCKiQ2MZKgYufbel4+RtdTcfvFt89g0kIaLkTzuYsNZNrUNnwHA==}
     engines: {node: '>=20.18.1'}
 
+  uqr@0.1.3:
+    resolution: {integrity: sha512-0rjE8iEJe4YmT9TOhwsZtqCMRLc5DXZUI2UEYUUg63ikBkqqE5EYWaI0etFe/5KUcmcYwLih2RND1kq+hrUJXA==}
+
   uri-js@4.4.1:
     resolution: {integrity: sha512-7rKUyy33Q1yc98pQ1DAmLtwX109F7TIfWlW1Ydo8Wl1ii1SeHieeh0HHfPeL2fMXK6z0s8ecKs9frCuLJvndBg==}
 
@@ -2406,15 +2409,15 @@ snapshots:
       style-mod: 4.1.3
       w3c-keyname: 2.2.8
 
-  '@dagrejs/dagre@3.1.1':
+  '@dagrejs/dagre@3.1.4':
     dependencies:
-      '@dagrejs/graphlib': 4.0.5
+      '@dagrejs/graphlib': 4.0.8
 
-  '@dagrejs/graphlib@4.0.5': {}
+  '@dagrejs/graphlib@4.0.8': {}
 
-  '@diagrammo/dgmo@0.105.0(@codemirror/language@6.12.4)(@codemirror/state@6.7.6)(@lezer/common@1.5.2)(@lezer/highlight@1.2.3)(@lezer/lr@1.4.10)':
+  '@diagrammo/dgmo@0.106.0(@codemirror/language@6.12.4)(@codemirror/state@6.7.6)(@lezer/common@1.5.2)(@lezer/highlight@1.2.3)(@lezer/lr@1.4.10)':
     dependencies:
-      '@dagrejs/dagre': 3.1.1
+      '@dagrejs/dagre': 3.1.4
       d3-array: 3.2.4
       d3-format: 3.1.2
       d3-geo: 3.1.1
@@ -2426,6 +2429,7 @@ snapshots:
       lz-string: 1.5.0
       perfect-freehand: 1.2.3
       topojson-client: 3.1.0
+      uqr: 0.1.3
     optionalDependencies:
       '@codemirror/language': 6.12.4
       '@codemirror/state': 6.7.6
@@ -4621,6 +4625,8 @@ snapshots:
   undici-types@8.9.0: {}
 
   undici@7.30.5: {}
+
+  uqr@0.1.3: {}
 
   uri-js@4.4.1:
     dependencies:
