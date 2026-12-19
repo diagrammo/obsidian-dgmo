@@ -39,6 +39,7 @@ const KINDS = [
   'data-group-toggle',
   'data-section-toggle',
   'data-note-toggle',
+  'data-block-toggle',
 ] as const;
 
 function toggleAt(container: HTMLElement, line: number): SVGElement {
@@ -217,6 +218,42 @@ const CASES: [string, string, number, (typeof KINDS)[number]][] = [
     'sequence T\nA -> B\nnote right of B\n  First\n  Second\nB -> A',
     3,
     'data-note-toggle',
+  ],
+  [
+    'sequence if block',
+    'sequence T\nif score below 0.8\n  A -one-> B\nelse if score below 0.9\n  A -two-> B\nelse\n  A -three-> B',
+    2,
+    'data-block-toggle',
+  ],
+  [
+    'sequence else-if branch',
+    'sequence T\nif score below 0.8\n  A -one-> B\nelse if score below 0.9\n  A -two-> B\nelse\n  A -three-> B',
+    4,
+    'data-block-toggle',
+  ],
+  [
+    'sequence else branch',
+    'sequence T\nif score below 0.8\n  A -one-> B\nelse if score below 0.9\n  A -two-> B\nelse\n  A -three-> B',
+    6,
+    'data-block-toggle',
+  ],
+  [
+    'sequence loop block',
+    'sequence T\nloop retry: up to 3x\n  A -one-> B\nB -two-> A',
+    2,
+    'data-block-toggle',
+  ],
+  [
+    'sequence parallel block',
+    'sequence T\nparallel fan-out\n  A -one-> B\n  A -two-> C',
+    2,
+    'data-block-toggle',
+  ],
+  [
+    'sequence block inside another',
+    'sequence T\nloop outer\n  if inner\n    A -one-> B\n  B -two-> A',
+    3,
+    'data-block-toggle',
   ],
   [
     'boxes-and-lines group',

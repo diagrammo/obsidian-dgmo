@@ -1,7 +1,9 @@
 /**
  * Collapse write-through: the static SVG marks every foldable thing with one
- * of four toggle attributes (`data-node-toggle`, `data-group-toggle`,
- * `data-section-toggle`, `data-note-toggle`), its source line in
+ * of five toggle attributes (`data-node-toggle`, `data-group-toggle`,
+ * `data-section-toggle`, `data-note-toggle`, and `data-block-toggle` on a
+ * sequence `if` / `loop` / `parallel` block or one `else` branch's label), its
+ * source line in
  * `data-line-number` and its state in `aria-expanded`. The fold is view state
  * that lives in the source — a `collapsed` marker on that line — so a click
  * edits the note and the re-render draws the new fold. The edit is dgmo's own
@@ -14,7 +16,7 @@ import { foldAtLine } from '@diagrammo/dgmo';
 export type CollapseSaveFn = (next: string) => Promise<void>;
 
 const TOGGLE_SELECTOR =
-  '[data-node-toggle], [data-group-toggle], [data-section-toggle], [data-note-toggle]';
+  '[data-node-toggle], [data-group-toggle], [data-section-toggle], [data-note-toggle], [data-block-toggle]';
 
 /** Whether the toggle currently shows its subtree folded. */
 function isFolded(toggle: Element): boolean {
