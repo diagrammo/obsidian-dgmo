@@ -14,7 +14,7 @@
     "gen:styles": "node scripts/build-styles.mjs",
     "gen:templates": "node scripts/build-templates.mjs",
     "gen:assets": "node scripts/copy-map-data.mjs && node scripts/copy-example-note.mjs && node scripts/build-templates.mjs && node scripts/build-styles.mjs",
-    "postinstall": "npm run gen:assets",
+    "postinstall": "npm run gen:map-data",
     "build": "npm run gen:assets && node esbuild.config.mjs",
     "dev": "npm run gen:assets && node esbuild.config.mjs --watch",
     "test": "npm run gen:assets && vitest run",

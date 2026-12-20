@@ -11,7 +11,7 @@ pnpm test         # Vitest + jsdom; `obsidian` is types-only, aliased to tests/_
 pnpm typecheck lint format:check check:all   # check:all = knip + jscpd; CI runs every one
 ```
 
-`gen:assets` (postinstall + every build/test/typecheck) regenerates four things — vendor map JSON, `src/example-note.md`, `src/templates.gen.json`, root `styles.css`. To try it in a vault, symlink the repo into `<vault>/.obsidian/plugins/dgmo/` and run `pnpm dev`.
+`gen:assets` (every build/dev/test/typecheck) regenerates four things — vendor map JSON, `src/example-note.md`, `src/templates.gen.json`, root `styles.css`. `postinstall` runs only `gen:map-data`: the other three are tracked, and an install that rewrote them left the main checkout dirty after bob's nightly install, which then blocked the next pull (#3261). To try it in a vault, symlink the repo into `<vault>/.obsidian/plugins/dgmo/` and run `pnpm dev`.
 
 ## It bundles dgmo — that's the whole architecture
 

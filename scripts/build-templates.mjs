@@ -20,7 +20,7 @@
 //
 // So a dirty read is now REFUSED rather than baked. Refusing means skipping the
 // generation and keeping the committed file — the same shape a missing sibling
-// already gets — and never failing, because this runs on `postinstall` and on
+// already gets — and never failing, because this runs on
 // every `test`, `typecheck`, `build` and `dev`. Making those impossible for
 // anyone mid-edit would be a worse defect than the one being fixed.
 //
