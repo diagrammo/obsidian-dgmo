@@ -51,7 +51,7 @@ The diagram renders inline in reading mode and live preview. Hover any rendered 
 
 ### <img src="https://diagrammo.app/icons/live-link.svg" width="20" height="20" alt=""> Live links — a diagram somebody else keeps up to date
 
-A **live link** is a diagram somebody shows on the web from the [Diagrammo app](https://diagrammo.app). The app marks it with an amber globe <img src="https://diagrammo.app/icons/live-link.svg" width="14" height="14" alt="amber globe">. Put its link in a fence and your page draws the diagram as its author last saved it — each time the note is opened.
+A **live link** is a diagram somebody shows on the web from the [Diagrammo app](https://diagrammo.app). The app marks it with an amber globe <img src="https://diagrammo.app/icons/live-link.svg" width="14" height="14" alt="amber globe">. Put its link in a fence and your page draws the diagram as its author last saved it — each time the note is opened. A free Diagrammo account turns a share into a live link that follows your edits.
 
 **Get the link in the app** ([see where in the app](https://diagrammo.app/docs/live-links/#getting-the-link)) — either route copies it to your clipboard:
 
