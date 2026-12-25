@@ -57,15 +57,15 @@
     "esbuild": "^0.28.2",
     "eslint": "^10.17.0",
     "eslint-plugin-obsidianmd": "0.6.0",
-    "globals": "^17.15.0",
-    "jscpd": "^5.4.3",
+    "globals": "^17.15.1",
+    "jscpd": "^5.4.4",
     "jsdom": "^31.3.0",
     "knip": "6.15.0",
     "obsidian": "^1.16.0",
     "prettier": "^3.10.3",
     "subset-font": "2.10.0",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.76.0",
+    "typescript-eslint": "^8.77.0",
     "vitest": "^5.1.2"
   }
 }
