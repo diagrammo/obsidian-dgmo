@@ -4,6 +4,7 @@ import {
   encodeDiagramUrl,
   normalizeSvgForEmbed,
   resolvePaletteOrFallback,
+  sanitizeSvgInPlace,
   type DgmoError,
   type PaletteConfig,
 } from '@diagrammo/dgmo';
@@ -102,6 +103,12 @@ export function setLiveLinkRuntime(
  * Parse an HTML string produced by `@diagrammo/dgmo/block` and append its
  * root element to `container`. DOMParser + importNode rather than innerHTML —
  * the Obsidian plugin review guidelines disallow innerHTML/outerHTML writes.
+ *
+ * 🔴 The root is sanitized while it still sits in the parsed document, which
+ * has no browsing context, and only then imported (#3528). The renderer
+ * process here has Node access, so a handler that survived renderer escaping
+ * would be code execution on the reader's machine. Every mount of renderer
+ * output goes through here or through `buildMapSvg`, which sanitizes too.
  */
 export function appendBlockHtml(
   container: HTMLElement,
@@ -110,6 +117,7 @@ export function appendBlockHtml(
   const parsed = new DOMParser().parseFromString(html, 'text/html');
   const root = parsed.body.firstElementChild;
   if (!root) return null;
+  sanitizeSvgInPlace(root);
   const node = container.ownerDocument.importNode(root, true);
   container.appendChild(node);
   return node as HTMLElement;
@@ -780,5 +788,7 @@ async function buildMapSvg(
     .parseFromString(result.svg, 'text/html')
     .body.querySelector('svg');
   if (!svgEl) return { error: 'No SVG output from dgmo render().' };
+  // Sanitized in the parsed document, before a caller imports it (#3528).
+  sanitizeSvgInPlace(svgEl);
   return { svgEl };
 }
