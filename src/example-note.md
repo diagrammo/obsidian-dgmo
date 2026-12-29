@@ -492,7 +492,7 @@ subtitle Median share of plunder by rank, before and after the Tortuga mutiny, d
 series Before gray, After red
 sort After
 gap
-connector direction
+connector change
 x-axis 0..
 
 Captain 212 296
@@ -550,6 +550,8 @@ Cooks & Surgeons  5
 
 ```dgmo
 polar-area Ships Sighted by Month
+no-value
+no-percent
 
 January blue 14
 February blue 11
@@ -563,8 +565,6 @@ September red 36
 October red 29
 November purple 20
 December blue 16
-no-value
-no-percent
 ```
 
 ### Radar Chart
@@ -943,7 +943,7 @@ tag Place as pl
     thought: Fair shares for all
 
 [The Plunder]
-  Weigh the silver score: 5, emotion: Gleeful, pl: Hold
+  Weigh the loot score: 5, emotion: Gleeful, pl: Hold
     description: 900 pounds, 3 weighings
     pain: Scale sticks in rough seas
     opportunity: Weigh twice, witness each count
@@ -1191,6 +1191,32 @@ threats
   Rising cost of sugar cane
 ```
 
+### PESTLE Analysis
+
+```dgmo
+pestle Tortuga Rum Co. sails north
+
+political
+  + Governor grants a free-port charter  impact: high, likely: high, when: now
+    Signed at the harbour master's table
+  - Navy blockade of the northern lanes  impact: high, likely: medium, when: 1-3y, trend: up
+economic
+  + Northern taverns pay double per cask  impact: medium, likely: high, when: now, trend: up
+  - Sugar cane prices climb  impact: medium, likely: medium, when: now, trend: up
+social
+  + Sailors want spiced rum over grog  impact: medium, likely: high, when: now
+  - Temperance preachers in the colonies  impact: low, likely: high, when: 3-5y, trend: new
+technological
+  + Copper stills cut the boil time  impact: medium, likely: medium, when: 1-3y
+  + Faster sloops shorten the run  impact: low, likely: high, when: now, trend: stable
+legal
+  - Excise men stamp every barrel  impact: medium, likely: high, when: 1-3y, trend: new
+  + Letter of marque covers the crew  impact: low, likely: high, when: now
+environmental
+  - Hurricane season wrecks the cane fields  impact: high, likely: medium, when: now, trend: stable
+  + Cooler holds keep the casks sound  impact: low, likely: high, when: now
+```
+
 ### Swimlane
 
 ```dgmo
@@ -1239,7 +1265,10 @@ pool Insurer
   lane Adjuster orange
     Adjuster review type: user
       -> [[Inspect property]]
-      (5 days) timer -> Escalate      // a boundary event: fires if the review takes 5 days
+      // boundary event:
+      // fires if review
+      // takes 5 days
+      (5 days) timer -> Escalate
     [[Inspect property]] -> merge
     Escalate type: user -> (Escalated)
 
@@ -1265,7 +1294,7 @@ rings
   Trial Run
   Davy Jones
 
-Tactics quadrant: top-right, color: purple
+top-right Tactics purple
   Ambush at Dawn ring: Full Sail, trend: stable
   Boarding Parties ring: Full Sail, trend: stable
   Grappling Volleys ring: Full Sail, trend: up
@@ -1276,7 +1305,7 @@ Tactics quadrant: top-right, color: purple
   Fire Ships ring: Trial Run, trend: new
   Ramming ring: Davy Jones, trend: down
 
-Vessels quadrant: top-left, color: blue
+top-left Vessels blue
   Brigantine ring: Full Sail, trend: stable
   Sloop ring: Full Sail, trend: up
   War Galleon ring: Trial Run, trend: up
@@ -1284,7 +1313,7 @@ Vessels quadrant: top-left, color: blue
   Junk Rig ring: Trial Run, trend: new
   Longboat ring: Davy Jones, trend: down
 
-Plunder Targets quadrant: bottom-left, color: orange
+bottom-left Plunder Targets orange
   Merchant Convoys ring: Full Sail, trend: stable
   Spanish Treasure Fleets ring: Full Sail, trend: stable
   Port Raids ring: Trial Run, trend: up
@@ -1293,7 +1322,7 @@ Plunder Targets quadrant: bottom-left, color: orange
   Whaling Ships ring: Davy Jones, trend: stable
   Fishing Villages ring: Davy Jones, trend: down
 
-Crew Welfare quadrant: bottom-right, color: green
+bottom-right Crew Welfare green
   Grog Rations ring: Full Sail, trend: stable
   Code of Conduct ring: Full Sail, trend: stable
   Parrot Companions ring: Full Sail, trend: up
@@ -1323,7 +1352,7 @@ sw + nav + lead size: 5
 
 ```dgmo
 wordcloud Pirate Skills
-size 12, 110
+size 12 110
 
 swordsmanship 100
 navigation    70
