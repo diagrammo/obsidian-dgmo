@@ -64,7 +64,7 @@ const plunder = ships.reduce((sum, s) => sum + s.gold, 0);
 
 ```dgmo
 arc Pirate Alliances
-layout chord
+chord
 
 [Caribbean] red
   Blackbeard -> Bonnet    60
@@ -140,7 +140,7 @@ Coral Run        300 260 380 200
 
 ```dgmo
 arc Who Sailed With Whom
-layout chord
+chord
 order group
 
 // By captain's fate
@@ -1118,8 +1118,8 @@ Powder Monkeys orange
 
 ```dgmo
 quadrant Crew Performance Assessment
-x-axis Low Skill, High Skill
-y-axis Low Loyalty, High Loyalty
+x-labels Low Skill, High Skill
+y-labels Low Loyalty, High Loyalty
 
 top-right Promote green
 top-left Train yellow
@@ -1352,7 +1352,7 @@ sw + nav + lead size: 5
 
 ```dgmo
 wordcloud Pirate Skills
-size 12 110
+word-size 12 110
 
 swordsmanship 100
 navigation    70
