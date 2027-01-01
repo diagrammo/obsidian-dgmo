@@ -16,7 +16,7 @@ const { scripts } = JSON.parse(read('package.json')) as {
  */
 describe('install-time generation', () => {
   it('runs only gen:map-data on postinstall', () => {
-    expect(scripts.postinstall).toBe('npm run gen:map-data');
+    expect(scripts['postinstall']).toBe('npm run gen:map-data');
   });
 
   it('keeps gen:map-data to the one generator with untracked output', () => {
